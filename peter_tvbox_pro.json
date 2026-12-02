@@ -1,5 +1,5 @@
 {
- "spider": "https://img2.gelonghui.com/library/3f9b9-de4a5d2c-7fea-4d70-8a85-79be6c379621.png;md5;3f9b9cac793a3e9b818131c8a7208800",
+ "spider": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174",
  "wallpaper": "https://t.mwm.moe/pc/",
  "lives": [
   {
@@ -15,18 +15,12 @@
    "ua": "okhttp/3.15"
   },
   {
-   "name": "Gather\u300c\u679c\u300d",
+   "name": "Kimentanm",
    "type": 3,
-   "url": "https://down.nigx.cn/raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+   "url": "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
    "epg": "https://material.1989.click/epg.xml.gz",
    "ua": "okhttp/3.8.1",
    "timeout": 10,
-   "playerType": 2
-  },
-  {
-   "name": "Kimentanm",
-   "type": 0,
-   "url": "https://down.nigx.cn/raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
    "playerType": 2
   },
   {
@@ -37,22 +31,6 @@
    "ua": "bingcha/1.1 (mianfeifenxiang) "
   },
   {
-   "name": "\u6b27\u6b4c",
-   "type": 0,
-   "url": "https://xn--dkw0c.v.nxog.top/m/tv/\u6ca1\u4e86?ou=33c",
-   "epg": "http://cdn.1678520.xyz/epg/?ch={name}&date={date}",
-   "logo": "https://gitee.com/mytv-android/myTVlogo/raw/main/img/{name}.png",
-   "playerType": 2,
-   "timeout": 10
-  },
-  {
-   "name": "\u51b0\u8336",
-   "type": 0,
-   "playerType": 2,
-   "url": "https://bc.188766.xyz/?ip=&json=true",
-   "ua": "bingcha/1.1(mianfeifenxiang)"
-  },
-  {
    "name": "live",
    "type": 0,
    "url": "http://xhztv.top/xhz/live.txt",
@@ -60,6 +38,31 @@
    "ua": "okhttp/3.15",
    "epg": "http://diyp.112114.xyz/?ch={name}&date={date}",
    "logo": "https://epg.112114.xyz/logo/{name}.png"
+  },
+  {
+   "name": "SAO0",
+   "type": 0,
+   "url": "https://raw.liucn.cc/box/libs/tv/tvlive.txt",
+   "playerType": 1,
+   "ua": "okhttp/3.15",
+   "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
+   "logo": "https://epg.112114.xyz/logo/{name}.png"
+  },
+  {
+   "name": "\u864e\u7259\u4e00\u8d77\u770b",
+   "type": 0,
+   "url": "https://sub.ottiptv.cc/huyayqk.m3u",
+   "playerType": 2,
+   "timeout": 10,
+   "ua": "okHttp/Mod-1.5.0.0"
+  },
+  {
+   "name": "\u6597\u9c7c\u4e00\u8d77\u770b",
+   "type": 0,
+   "url": "https://sub.ottiptv.cc/douyuyqk.m3u",
+   "playerType": 2,
+   "timeout": 10,
+   "ua": "okHttp/Mod-1.5.0.0"
   }
  ],
  "sites": [
@@ -68,6 +71,15 @@
    "name": "\u66b4\u98ce\u8d44\u6e90",
    "type": 1,
    "api": "https://bfzyapi.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_bdzy",
+   "name": "\u767e\u5ea6\u8d44\u6e90",
+   "type": 1,
+   "api": "https://api.apibdzy.com/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -175,7 +187,7 @@
    "key": "seed_ukzy",
    "name": "U\u9177\u8d44\u6e90",
    "type": 1,
-   "api": "https://api.ukuapi.com/api.php/provide/vod/",
+   "api": "https://api.ukuapi88.com/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -2618,19 +2630,6 @@
     "ratio": 2
    },
    "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174"
-  },
-  {
-   "key": "wex_MusicAiTangDou",
-   "name": "\ud83d\udc83\u8df3\u821e\u2503\u6559\u5b66\ud83d\udc83",
-   "type": 3,
-   "api": "csp_MusicAiTangDouGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "style": {
-    "type": "rect",
-    "ratio": 2
-   },
-   "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174"
   }
  ],
  "parses": [
@@ -2643,174 +2642,6 @@
    "name": "Web\u805a\u5408",
    "type": 3,
    "url": "Web"
-  },
-  {
-   "name": "qiyi[\u5b98\u6e90]",
-   "type": 1,
-   "url": "http://39.104.230.177:1122/lxjx/myyk.php?url="
-  },
-  {
-   "name": "\u80a5\u732b\u6700\u53ef\u7231",
-   "type": 1,
-   "url": "http://xn--ihqu10cn4c.xn--z7x900a.live/jx.php?id=2&url=",
-   "ext": {
-    "flag": [
-     "qq",
-     "\u817e\u8baf",
-     "qiyi",
-     "\u7231\u5947\u827a",
-     "\u5947\u827a",
-     "youku",
-     "\u4f18\u9177",
-     "tucheng",
-     "sohu",
-     "\u641c\u72d0",
-     "letv",
-     "\u4e50\u89c6",
-     "mgtv",
-     "\u8292\u679c",
-     "tnmb",
-     "seven",
-     "yzm",
-     "aliyun",
-     "RJuMao",
-     "bilibili",
-     "1905",
-     "xinvip",
-     "XAL",
-     "qiqi",
-     "XALS",
-     "YuMi-vip"
-    ]
-   }
-  },
-  {
-   "name": "\u738b",
-   "type": 1,
-   "url": "http://122.228.84.103:7777/api/?key=4Dk5tdayvY6NZufEMG&url="
-  },
-  {
-   "name": "\u4e8c",
-   "type": 1,
-   "url": "http://110.42.7.182:880/api/?key=7e84f07dc78fbb3406d64a1ab7d966b3&url="
-  },
-  {
-   "name": "\u5c0f",
-   "type": 1,
-   "url": "http://43.136.176.188:91/api/?key=4ef232e96172b0bda78d393c695fe7c4&url="
-  },
-  {
-   "name": "\u5e05",
-   "type": 1,
-   "url": "http://pan.qiaoji8.com/tvbox/neibu.php?url="
-  },
-  {
-   "name": "json\u4e00",
-   "type": 1,
-   "url": "http://119.91.123.253:2345/Api/yun.php?url=",
-   "ext": {
-    "flag": [
-     "YuMi",
-     "FYNB",
-     "qq",
-     "\u817e\u8baf",
-     "qiyi",
-     "\u7231\u5947\u827a",
-     "\u5947\u827a",
-     "youku",
-     "\u4f18\u9177",
-     "mgtv",
-     "\u8292\u679c",
-     "letv",
-     "\u4e50\u89c6",
-     "pptv",
-     "PPTV",
-     "sohu",
-     "bilibili",
-     "\u54d4\u54e9\u54d4\u54e9",
-     "\u54d4\u54e9"
-    ],
-    "header": {
-     "User-Agent": "okhttp/3.12.11"
-    }
-   }
-  },
-  {
-   "name": "\u8d5b\u6587",
-   "type": 1,
-   "url": "http://xiutan.shiyifacai.com/json/qingfeng.php?url=",
-   "ext": {
-    "flag": [
-     "seven"
-    ],
-    "header": {
-     "User-Agent": "Lavf/58.12.100"
-    }
-   }
-  },
-  {
-   "name": "json\u56db",
-   "type": 1,
-   "url": "https://vip.mosangkeji.com:443/api/?key=q7mSY5L8ssbm1J3Eai&url=",
-   "ext": {
-    "flag": [
-     "YuMi",
-     "SMD",
-     "FYNB",
-     "qq",
-     "\u817e\u8baf",
-     "qiyi",
-     "\u7231\u5947\u827a",
-     "\u5947\u827a",
-     "youku",
-     "\u4f18\u9177",
-     "mgtv",
-     "\u8292\u679c",
-     "letv",
-     "\u4e50\u89c6",
-     "pptv",
-     "PPTV",
-     "sohu",
-     "bilibili",
-     "\u54d4\u54e9\u54d4\u54e9",
-     "\u54d4\u54e9"
-    ],
-    "header": {
-     "User-Agent": "okhttp/3.12.11"
-    }
-   }
-  },
-  {
-   "name": "json\u4e94",
-   "type": 1,
-   "url": "http://110.42.2.247:880/analysis/json/?uid=2148&my=ehmqrtuCEJNQTVX047&format=json&url=",
-   "ext": {
-    "flag": [
-     "YuMi",
-     "SMD",
-     "FYNB",
-     "qq",
-     "\u817e\u8baf",
-     "qiyi",
-     "\u7231\u5947\u827a",
-     "\u5947\u827a",
-     "youku",
-     "\u4f18\u9177",
-     "mgtv",
-     "\u8292\u679c",
-     "letv",
-     "\u4e50\u89c6",
-     "pptv",
-     "PPTV",
-     "sohu",
-     "bilibili",
-     "\u54d4\u54e9\u54d4\u54e9",
-     "\u54d4\u54e9"
-    ],
-    "header": {
-     "User-Agent": "okhttp/3.12.11"
-    }
-   }
   },
   {
    "name": "\u7ee3\u63a2",
@@ -2846,67 +2677,6 @@
    }
   },
   {
-   "name": "\u5929\u4e0b\u55c5\u63a2",
-   "type": 0,
-   "url": "https://jx.jsonplayer.com/player/?=&url=",
-   "ext": {
-    "flag": [
-     "qq",
-     "\u817e\u8baf",
-     "qiyi",
-     "iqiyi",
-     "\u7231\u5947\u827a",
-     "\u5947\u827a",
-     "youku",
-     "yk",
-     "\u4f18\u9177",
-     "mgtv",
-     "imgo",
-     "\u8292\u679c"
-    ]
-   }
-  },
-  {
-   "name": "7777\u55c5\u63a2",
-   "type": 0,
-   "url": "https://jx.777jiexi.com/player/?url="
-  },
-  {
-   "name": "\u6770\u68ee\u55c5\u63a2",
-   "type": 0,
-   "url": "https://jx.jsonplayer.com/player/?url="
-  },
-  {
-   "name": "vip\u55c5\u63a2",
-   "type": 0,
-   "url": "https://vip.lianfaka.com/vip/?url=",
-   "ext": {
-    "flag": [
-     "qq",
-     "\u817e\u8baf",
-     "qiyi",
-     "\u7231\u5947\u827a",
-     "\u5947\u827a",
-     "youku",
-     "\u4f18\u9177",
-     "mgtv",
-     "\u8292\u679c",
-     "imgo",
-     "letv",
-     "\u4e50\u89c6",
-     "pptv",
-     "PPTV",
-     "sohu",
-     "bilibili",
-     "\u54d4\u54e9\u54d4\u54e9",
-     "\u54d4\u54e9"
-    ],
-    "header": {
-     "User-Agent": "okhttp/4.1.0"
-    }
-   }
-  },
-  {
    "name": "8090\u55c5\u63a2",
    "type": 0,
    "url": "https://www.8090g.cn/jiexi/?url="
@@ -2936,26 +2706,6 @@
    "name": "\u591c\u5e55\u55c5\u63a2",
    "type": 0,
    "url": "https://www.yemu.xyz/?url="
-  },
-  {
-   "name": "\u5931\u8d25\u624b\u52a8\u6362",
-   "type": 1,
-   "url": "https://by1.nxog.eu.org/jx.php?ou=33c&mz=0&url="
-  },
-  {
-   "name": "-\u5173\u6ce8-",
-   "type": 1,
-   "url": "https://by1.nxog.eu.org/jx.php?ou=33c&mz=1&url="
-  },
-  {
-   "name": "-\u516c\u4f17\u53f7-",
-   "type": 1,
-   "url": "https://by1.nxog.eu.org/jx.php?ou=33c&mz=2&url="
-  },
-  {
-   "name": "-\u88c5\u6b4cAPP-",
-   "type": 1,
-   "url": "https://by1.nxog.eu.org/jx.php?ou=33c&mz=3&url="
   },
   {
    "name": "\u4e91\u89e3",
@@ -3039,134 +2789,26 @@
    "url": "https://h5.freejson.xyz/player/?url="
   },
   {
-   "name": "365",
-   "type": 0,
-   "url": "https://chaxun.truechat365.com/?url=",
-   "ext": {
-    "flag": [
-     "qq",
-     "\u817e\u8baf",
-     "qiyi",
-     "iqiyi",
-     "\u7231\u5947\u827a",
-     "\u5947\u827a",
-     "youku",
-     "\u4f18\u9177",
-     "mgtv",
-     "\u8292\u679c",
-     "letv",
-     "\u4e50\u89c6",
-     "pptv",
-     "PPTV",
-     "sohu",
-     "bilibili",
-     "\u54d4\u54e9\u54d4\u54e9",
-     "\u54d4\u54e9"
-    ]
-   }
-  },
-  {
-   "name": "parwix\u7a33\u5b9a",
-   "type": 0,
-   "url": "https://jx.bozrc.com:4433/player/?url=",
-   "ext": {
-    "flag": [
-     "qq",
-     "\u817e\u8baf",
-     "qiyi",
-     "iqiyi",
-     "\u7231\u5947\u827a",
-     "\u5947\u827a",
-     "youku",
-     "\u4f18\u9177",
-     "mgtv",
-     "\u8292\u679c",
-     "letv",
-     "\u4e50\u89c6",
-     "pptv",
-     "PPTV",
-     "sohu",
-     "bilibili",
-     "\u54d4\u54e9\u54d4\u54e9",
-     "\u54d4\u54e9"
-    ]
-   }
-  },
-  {
-   "name": "parwix1",
-   "type": 0,
-   "url": "https://jx.parwix.com:4433/player/?url=",
-   "ext": {
-    "flag": [
-     "qq",
-     "\u817e\u8baf",
-     "qiyi",
-     "iqiyi",
-     "\u7231\u5947\u827a",
-     "\u5947\u827a",
-     "youku",
-     "\u4f18\u9177",
-     "mgtv",
-     "\u8292\u679c",
-     "letv",
-     "\u4e50\u89c6",
-     "pptv",
-     "PPTV",
-     "sohu",
-     "bilibili",
-     "\u54d4\u54e9\u54d4\u54e9",
-     "\u54d4\u54e9"
-    ]
-   }
-  },
-  {
-   "name": "parwix2",
-   "type": 0,
-   "url": "https://jx.parwix.com:4433/player/analysis.php?v=",
-   "ext": {
-    "flag": [
-     "qq",
-     "\u817e\u8baf",
-     "qiyi",
-     "iqiyi",
-     "\u7231\u5947\u827a",
-     "\u5947\u827a",
-     "youku",
-     "\u4f18\u9177",
-     "mgtv",
-     "\u8292\u679c",
-     "letv",
-     "\u4e50\u89c6",
-     "pptv",
-     "PPTV",
-     "sohu",
-     "bilibili",
-     "\u54d4\u54e9\u54d4\u54e9",
-     "\u54d4\u54e9"
-    ]
-   }
-  },
-  {
    "name": "8090",
    "url": "https://www.8090g.cn/?url=",
    "type": 0
   },
   {
-   "name": "\u6cb9\u679c",
-   "type": 1,
-   "url": "http://json.youguo520.top/fufeng/?url=",
+   "name": "789",
+   "type": 0,
+   "url": "https://m.789bh.com/?url=",
    "ext": {
     "flag": [
      "qq",
      "\u817e\u8baf",
      "qiyi",
-     "iqiyi",
      "\u7231\u5947\u827a",
      "\u5947\u827a",
      "youku",
      "\u4f18\u9177",
      "mgtv",
      "\u8292\u679c",
+     "imgo",
      "letv",
      "\u4e50\u89c6",
      "pptv",
@@ -3177,32 +2819,120 @@
      "\u54d4\u54e9"
     ],
     "header": {
-     "User-Agent": "Dart/2.14 (dart:io)"
+     "User-Agent": "okhttp/4.1.0"
     }
    }
   },
   {
-   "name": "\u61d2\u61d21",
-   "type": 1,
-   "url": "http://123.57.56.94:9931/lanlan/?url="
-  },
-  {
-   "name": "EXO",
+   "name": "\u5168\u6c11",
+   "url": "http://api.wpsseo.cn/?v=",
    "type": 0,
-   "url": "https://rx.69mj.com/?url=",
    "ext": {
     "flag": [
-     "rx",
-     "qq",
-     "\u817e\u8baf",
      "qiyi",
+     "imgo",
      "\u7231\u5947\u827a",
      "\u5947\u827a",
+     "qq",
+     "\u817e\u8baf",
      "youku",
      "\u4f18\u9177",
+     "pptv",
+     "PPTV",
+     "letv",
+     "\u4e50\u89c6",
+     "leshi",
+     "bilibili",
+     "\u54d4\u54e9\u54d4\u54e9",
+     "\u54d4\u54e9",
+     "mgtv",
+     "\u8292\u679c",
+     "sohu",
+     "xigua",
+     "fun",
+     "\u98ce\u884c"
+    ],
+    "header": {
+     "User-Agent": "Mozilla/5.0"
+    }
+   },
+   "header": {
+    "User-Agent": "Mozilla/5.0"
+   }
+  },
+  {
+   "name": "\u770b\u770b",
+   "type": 0,
+   "url": "https://jx.m3u8.pw/?url="
+  },
+  {
+   "name": "\u817e\u4e91",
+   "type": 1,
+   "url": "https://api.tyun77.cn/api.php/provide/parseDicturl?url=",
+   "ext": {
+    "flag": [
+     "\u7231\u5947\u827a",
+     "\u5947\u827a",
+     "qq",
+     "\u817e\u8baf",
+     "youku",
+     "\u4f18\u9177",
+     "pptv",
+     "PPTV",
+     "letv",
+     "\u4e50\u89c6",
+     "leshi",
+     "bilibili",
+     "\u54d4\u54e9\u54d4\u54e9",
+     "\u54d4\u54e9",
      "mgtv",
      "\u8292\u679c"
-    ]
+    ],
+    "header": {
+     "User-Agent": "okhttp/3.12.0"
+    }
+   }
+  },
+  {
+   "name": "\u54b8\u9c7c",
+   "type": 0,
+   "url": "https://jx.xyflv.cc/?url=",
+   "ext": {
+    "header": {
+     "user-agent": "Mozilla/5.0(Linux;Android13;V2049ABuild/TP1A.220624.014;wv)AppleWebKit/537.36(KHTML,likeGecko)Version/4.0Chrome/116.0.0.0MobileSafari/537.36",
+     "referer": "https://www.xyflv.cc/"
+    }
+   }
+  },
+  {
+   "name": "\u7231\u8c46",
+   "type": 0,
+   "url": "https://jx.aidouer.net/?url=",
+   "ext": {
+    "header": {
+     "user-agent": "Mozilla/5.0(Linux;Android13;V2049ABuild/TP1A.220624.014;wv)AppleWebKit/537.36(KHTML,likeGecko)Version/4.0Chrome/116.0.0.0MobileSafari/537.36",
+     "referer": "https://jiejie.uk/"
+    }
+   }
+  },
+  {
+   "name": "\u4e03\u4e03",
+   "type": 0,
+   "url": "https://jx.77flv.cc/?url=",
+   "ext": {
+    "header": {
+     "user-agent": "Mozilla/5.0 (Linux; Android 13; V2049A Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36"
+    }
+   }
+  },
+  {
+   "name": "\u591c\u5e55",
+   "type": 0,
+   "url": "https://yemu.xyz/?url=",
+   "ext": {
+    "header": {
+     "user-agent": "Mozilla/5.0 (Linux; Android 13; V2049A Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36"
+    }
    }
   }
  ],

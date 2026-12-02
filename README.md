@@ -10,6 +10,7 @@
 
 - [先分清两个地方](#先分清两个地方新手最容易懵的就是这条线)
 - [这是什么、成品里有什么](#这是什么成品里有什么)
+- [来源与原作者](#来源与原作者)
 - [先选下载文件](#先选下载文件)
 - [使用方式一：直接用现成配置](#使用方式一直接用现成配置推荐)
 - [使用方式二：Fork 一份自己跑](#使用方式二fork-一份自己跑)
@@ -66,6 +67,45 @@
 | 摸鱼儿 | 4K 向配置 |
 | Lightconer 4K 配置 | 4K 画质站点集合 |
 | 欧歌多仓 | 多仓订阅配置 |
+
+## 来源与原作者
+
+先把话说清：这个仓库是**聚合整理**，配置里的源都是各位原作者公开发布的订阅，本仓库只做合并、探活和分类，不冒充原创。下面把每条的原作者和原地址列全——想直接用原版的，按原地址去订；本仓库每天自动更新，也是回这些原地址拉的最新版。
+
+### 分类版（tvbox-categories.json）28 条的出处
+
+| 订阅 | 原作者 / 发布方 | 原地址 |
+|---|---|---|
+| 王二小 newwex | 王二小 | https://9280.kstore.vip/newwex.json |
+| 王二小 aiwex（备用域） | 王二小 | https://9280.kstore.space/aiwex.json |
+| 九仓订阅、拾光多仓、老刘备、肥猫、4K小盒子、讴歌 | Lightconer（tvbox-ysc-config 仓库） | https://github.com/Lightconer/tvbox-ysc-config |
+| jsm 全家桶 | jsm（tvbox-manager） | https://mnyuer.github.io/tvbox-manager/static/clean/jsm.json |
+| 小马 | 小马 | https://szyyds.cn/tv/x.json |
+| 摸鱼儿 | 摸鱼儿 | http://fish.y456y.com |
+| OK海豚常规、海豚智能接口 | OK海豚（HKL 仓库） | https://gitlab.com/jixiejishu/HKL |
+| 健康家用 | noimank | https://gitlab.com/noimank/tvbox |
+| 小米 demo | ggrrttyyiii（CatVodSpider） | https://github.com/ggrrttyyiii/CatVodSpider |
+| 周J | zhoujck | https://github.com/zhoujck/config |
+| 南风 XC | yoursmile66 | https://github.com/yoursmile66/TVBox |
+| 小盒子 | 小盒子 | http://xhztv.top/xhz |
+| 挺好 | 挺好 | https://ztha.top/TVBox/thdjk.json |
+| MyTV（直播+影视） | amygoTV | https://github.com/amygoTV/MyTV |
+| 裤佬线路 | 裤佬（Jsnzkpg） | https://github.com/Jsnzkpg/Jsnzkpg |
+| 哈吉米 | 哈吉米（无公开仓库，kstore 分发） | https://17264.kstore.space/哈基米.png |
+| clun、clun张佬、clunPG | clun | https://clun.top |
+| 宝盒 | 宝盒（jar 仓库在 Gitee） | 发布地址 http://宝盒接口.top ；jar 仓 https://gitee.com/KYSY1/dyy |
+| 时光 svip | 时光 | https://jiekou.netlify.app/svip.json |
+| 分享者 | 分享者（无公开仓库） | http://hucongrong.web3v.work/风水/fxz/fxz.json |
+
+### 总和版的料源出处
+
+总和版（peter_tvbox_pro.json、tvbox-all.json）的站点来自上面这些订阅的合并，另外有两组单独补的种子采集站：
+
+- **百度采集**：接口 https://api.apibdzy.com （百度资源站公开采集接口）。
+- **2026-12-02 新增的 17 条采集线路**，逐条出处：小胡资源、四九资源、飞速采集、奇虎采集、可可采集、虎牙采集、明星MV 来自「老刘备」；电影天堂、天涯来自「jsm 全家桶 / 小马」；卧龙资源、金蝉采集、小绵阳来自「jsm 全家桶」；新浪资源来自「小马」；小胡4K、熊掌高清来自「4K小盒子」；如意影视、360短剧来自「OK海豚常规」。
+- **直播源**之一来自 Kimentanm 的 aptv 项目：https://github.com/Kimentanm/aptv 。
+
+原作者名单如有错漏，按原地址核对后在本仓库提 issue，会及时改正。
 
 ## 先选下载文件
 

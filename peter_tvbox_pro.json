@@ -202,6 +202,78 @@
    "filterable": 1
   },
   {
+   "key": "seed_hyzy",
+   "name": "\u864e\u7259\u91c7\u96c6",
+   "type": 1,
+   "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_dytt",
+   "name": "\u7535\u5f71\u5929\u5802",
+   "type": 1,
+   "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_tyzy",
+   "name": "\u5929\u6daf",
+   "type": 1,
+   "api": "http://tyyszy.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_wlzy",
+   "name": "\u5367\u9f99\u8d44\u6e90",
+   "type": 1,
+   "api": "https://wolongzyw.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_xlzy",
+   "name": "\u65b0\u6d6a\u8d44\u6e90",
+   "type": 1,
+   "api": "http://api.xinlangapi.com/xinlangapi.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_ryzy",
+   "name": "\u5982\u610f\u5f71\u89c6",
+   "type": 1,
+   "api": "https://cj.rycjapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_zy360",
+   "name": "360\u77ed\u5267",
+   "type": 1,
+   "api": "https://360zy.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_mxmv",
+   "name": "\u660e\u661fMV",
+   "type": 1,
+   "api": "https://mv.wogg.link/mv/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "fm_\u8c46\u74e3",
    "name": "\ud83d\udc3c\u2503QQ\u9891\u9053\uff1a\u80a5\u732b\u5b9d\u8d1d\u2503",
    "type": 3,
@@ -2544,91 +2616,6 @@
    "api": "csp_AnimeCiYuanChengGuard",
    "searchable": 1,
    "changeable": 0,
-   "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174"
-  },
-  {
-   "key": "wex_AnimeAiMoDu",
-   "name": "\ud83e\udd21\u9b54\u90fd\u2503\u52a8\u6f2b\ud83e\udd21",
-   "type": 3,
-   "api": "csp_AnimeAiMoDuGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174"
-  },
-  {
-   "key": "wex_BookHongGuo",
-   "name": "\ud83c\udf83\u200d\u5c0f\u7ea2\u2503\u542c\u4e66\ud83c\udf83",
-   "type": 3,
-   "api": "csp_BookHongGuoGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174"
-  },
-  {
-   "key": "wex_BookHeMa",
-   "name": "\ud83c\udf83\u200d\u5c0f\u9a6c\u2503\u542c\u4e66\ud83c\udf83",
-   "type": 3,
-   "api": "csp_BookHeMaGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174"
-  },
-  {
-   "key": "wex_BookAiYueTing",
-   "name": "\ud83c\udf83\u200d\u60a6\u5ead\u2503\u542c\u4e66\ud83c\udf83",
-   "type": 3,
-   "api": "csp_BookAiYueTingGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "timeout": 120,
-   "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174"
-  },
-  {
-   "key": "wex_BookAi23TingShu",
-   "name": "\ud83c\udf83\u200d\u7231\u4e0a\u2503\u542c\u4e66\ud83c\udf83",
-   "type": 3,
-   "api": "csp_BookAi23TingShuGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174"
-  },
-  {
-   "key": "wex_ChildrenAiBaoBao",
-   "name": "\ud83d\udc7c\u5b9d\u5b9d\u2503\u513f\u6b4c\ud83d\udc7c",
-   "type": 3,
-   "api": "csp_ChildrenAiBaoBaoGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "style": {
-    "type": "rect",
-    "ratio": 2
-   },
-   "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174"
-  },
-  {
-   "key": "wex_ChildrenAiBeiWa",
-   "name": "\ud83d\udc7c\u8d1d\u8d1d\u2503\u513f\u6b4c\ud83d\udc7c",
-   "type": 3,
-   "api": "csp_ChildrenAiBeiWaGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "style": {
-    "type": "rect",
-    "ratio": 2
-   },
-   "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174"
-  },
-  {
-   "key": "wex_ChildrenAiTuTu",
-   "name": "\ud83d\udc7c\u5154\u5154\u2503\u513f\u6b4c\ud83d\udc7c",
-   "type": 3,
-   "api": "csp_ChildrenAiTuTuGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "style": {
-    "type": "rect",
-    "ratio": 2
-   },
    "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174"
   }
  ],

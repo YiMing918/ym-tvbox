@@ -6,6 +6,9 @@ Auto-merge TVBox config for YiMing918/ym-tvbox.
 Fetches several public TVBox configs, probes every CMS (type 0/1) endpoint,
 drops the dead ones, smart-dedupes the jar (type 3) sources, binds every
 jar source to its origin config's spider, and writes peter_tvbox_pro.json.
+The same governed structure is mirrored to tvbox-all.json (总和版) in
+the same run, so the aggregate file is regenerated daily alongside the
+main product instead of being a hand-built snapshot.
 
 Product governance (wave2):
 - lives: entries pointing at loopback / private / link-local addresses,
@@ -150,6 +153,7 @@ def _dns_is_dead(reason):
 
 UA = {"User-Agent": "okhttp/3.15"}
 OUTPUT = "peter_tvbox_pro.json"
+ALL_OUTPUT = "tvbox-all.json"
 CAP = 220
 MIN_SITES = 120
 
@@ -1568,6 +1572,105 @@ def run_categories_check():
         _categories_self_commit(removed_names)
 
 
+def _write_config_atomic(path, cfg):
+    """Atomically write cfg as JSON to path: temp file in the same
+    directory, fsync, verify it parses back with the TVBox shape,
+    then os.replace() over the target. Returns (True, "") on
+    success; on any failure the previous file at path is left
+    untouched and (False, reason) is returned."""
+    tmp_out = path + ".tmp"
+    try:
+        with open(tmp_out, "w", encoding="ascii") as f:
+            json.dump(cfg, f, ensure_ascii=True, indent=1)
+            f.flush()
+            os.fsync(f.fileno())
+        with open(tmp_out, encoding="utf-8") as f:
+            check = json.load(f)
+        if not (isinstance(check, dict)
+                and isinstance(check.get("sites"), list)
+                and isinstance(check.get("parses"), list)
+                and isinstance(check.get("lives"), list)):
+            raise ValueError("written file failed structural check")
+        os.replace(tmp_out, path)
+    except Exception as e:
+        try:
+            if os.path.exists(tmp_out):
+                os.remove(tmp_out)
+        except Exception:
+            pass
+        return False, str(e)
+    return True, ""
+
+
+def build_all_config(final):
+    """Content of the 总和版 (tvbox-all.json): the very structure
+    this run's governance produced for the main product, mirrored
+    unchanged — same batch, same round, so the two files' site /
+    parse / live counts can never drift apart. Pure: returns a
+    shallow copy of a dict, None for anything else."""
+    if not isinstance(final, dict):
+        return None
+    return dict(final)
+
+
+def sync_all_output(final, path=ALL_OUTPUT):
+    """Write this run's product structure to the 总和版 file.
+    Returns False — writing nothing — for anything that is not a
+    complete merged config. main() only calls this after every
+    fuse has passed, so an aborted run leaves tvbox-all at its
+    previous version, exactly like the main product."""
+    cfg = build_all_config(final)
+    if cfg is None or not cfg.get("spider") \
+            or not isinstance(cfg.get("sites"), list) \
+            or not isinstance(cfg.get("parses"), list) \
+            or not isinstance(cfg.get("lives"), list):
+        return False
+    ok, _err = _write_config_atomic(path, cfg)
+    return ok
+
+
+def _all_self_commit():
+    """Commit tvbox-all.json from inside the Actions run
+    (update.yml's own commit step only handles the merged
+    product). Same best-effort pattern as
+    _categories_self_commit: failures are logged, never fatal.
+    Runs BEFORE the main product is written to disk, so the
+    working tree is clean apart from the file being committed
+    and the pull --rebase below cannot trip over the product's
+    unstaged changes."""
+    import subprocess
+
+    def git(*args):
+        return subprocess.run(
+            ["git", "-c", "user.name=github-actions[bot]",
+             "-c",
+             "user.email=github-actions[bot]@users.noreply.github.com",
+             *args], capture_output=True, text=True, timeout=90)
+
+    try:
+        git("add", ALL_OUTPUT)
+        if git("diff", "--cached", "--quiet").returncode == 0:
+            return
+        if git("commit", "-m",
+               "总和版每日同步：与主配置同轮同批生成").returncode != 0:
+            print("[all] WARNING: self-commit failed; "
+                  "continuing without it", file=sys.stderr)
+            return
+        for _ in (1, 2, 3):
+            if git("pull", "--rebase", "origin", "main").returncode == 0 \
+                    and git("push").returncode == 0:
+                print("[all] self-commit pushed")
+                return
+            git("rebase", "--abort")
+            time.sleep(10)
+        print("[all] WARNING: self-commit push failed after "
+              "retries; tvbox-all stays uncommitted this run",
+              file=sys.stderr)
+    except Exception as e:
+        print(f"[all] WARNING: self-commit failed ({e}); "
+              f"continuing without it", file=sys.stderr)
+
+
 def main():
     # Categories liveness runs first and is fully insulated: it
     # must execute even on days the merge itself aborts, and it
@@ -1930,32 +2033,31 @@ def main():
     final = {"spider": top_spider, "wallpaper": "https://t.mwm.moe/pc/",
              "lives": lives, "sites": sites, "parses": parses,
              "flags": flags, "ads": ads}
+    # 总和版同轮双产出 (2026-12-02 治理): mirror the SAME governed
+    # structure to tvbox-all.json and, in Actions, self-commit it
+    # (update.yml's commit step only handles the main product).
+    # This runs before the product write so the self-commit's
+    # pull --rebase sees a clean tree; every fuse above has
+    # already passed by this point, so an aborted run updates
+    # NEITHER file. Best-effort like the categories self-commit:
+    # a failure is logged loudly but must not take the product
+    # down with it.
+    if sync_all_output(final):
+        print(f"[done] {len(sites)} sites, {len(parses)} parses, "
+              f"{len(lives)} lives -> {ALL_OUTPUT} (总和版, 同批同步)")
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            _all_self_commit()
+    else:
+        print(f"[all] WARNING: sync of {ALL_OUTPUT} failed; "
+              f"main product continues", file=sys.stderr)
     # Atomic write (audit high-12): write to a temp file in the same
     # directory, fsync, verify it parses back as JSON, then
     # os.replace() over the product. A crash mid-write can no longer
     # leave the subscribed product as a truncated JSON; on any
     # failure the old file stays untouched and the run errors out.
-    tmp_out = OUTPUT + ".tmp"
-    try:
-        with open(tmp_out, "w", encoding="ascii") as f:
-            json.dump(final, f, ensure_ascii=True, indent=1)
-            f.flush()
-            os.fsync(f.fileno())
-        with open(tmp_out, encoding="utf-8") as f:
-            check = json.load(f)
-        if not (isinstance(check, dict)
-                and isinstance(check.get("sites"), list)
-                and isinstance(check.get("parses"), list)
-                and isinstance(check.get("lives"), list)):
-            raise ValueError("written file failed structural check")
-        os.replace(tmp_out, OUTPUT)
-    except Exception as e:
-        try:
-            if os.path.exists(tmp_out):
-                os.remove(tmp_out)
-        except Exception:
-            pass
-        print(f"[abort] atomic write of {OUTPUT} failed ({e}); "
+    ok, err = _write_config_atomic(OUTPUT, final)
+    if not ok:
+        print(f"[abort] atomic write of {OUTPUT} failed ({err}); "
               f"keeping old file", file=sys.stderr)
         return 1
     print(f"[done] {len(sites)} sites, {len(parses)} parses, {len(lives)} lives -> {OUTPUT}")

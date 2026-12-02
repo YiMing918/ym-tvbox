@@ -975,3 +975,71 @@ class TestCatBodyVerdictJsonc:
     def test_word_sites_without_array_key_stays_uncertain(self):
         body = b'{"msg": "no sites configured yet"}'
         assert merge._cat_body_verdict(body)[0] == "uncertain"
+
+
+# ---------------------------------------------------------------------------
+# 总和版 (tvbox-all) same-run mirror: build / sync / atomic write
+# ---------------------------------------------------------------------------
+
+class TestAllOutput:
+    def _final(self):
+        return {"spider": "https://example.com/spider.jar",
+                "wallpaper": "https://t.mwm.moe/pc/",
+                "lives": [{"name": "L1",
+                           "url": "https://example.com/l.m3u"}],
+                "sites": [{"key": "a", "name": "A", "type": 0,
+                           "api": "https://example.com/a"},
+                          {"key": "b", "name": "B", "type": 1,
+                           "api": "https://example.com/b"}],
+                "parses": [{"name": "P1", "type": 0,
+                            "url": "https://example.com/p"}],
+                "flags": [], "ads": []}
+
+    def test_build_all_config_mirrors_counts(self):
+        final = self._final()
+        cfg = merge.build_all_config(final)
+        assert cfg is not final
+        assert len(cfg["sites"]) == len(final["sites"]) == 2
+        assert len(cfg["parses"]) == len(final["parses"]) == 1
+        assert len(cfg["lives"]) == len(final["lives"]) == 1
+        assert cfg["spider"] == final["spider"]
+
+    def test_build_all_config_rejects_non_dict(self):
+        assert merge.build_all_config(None) is None
+        assert merge.build_all_config([1, 2]) is None
+        assert merge.build_all_config("x") is None
+
+    def test_sync_all_output_writes_valid_json(self, tmp_path):
+        path = tmp_path / "tvbox-all.json"
+        assert merge.sync_all_output(self._final(), str(path)) is True
+        got = json.loads(path.read_text(encoding="utf-8"))
+        assert len(got["sites"]) == 2
+        assert len(got["parses"]) == 1
+        assert len(got["lives"]) == 1
+        assert got["spider"] == "https://example.com/spider.jar"
+
+    def test_sync_all_output_abort_writes_nothing(self, tmp_path):
+        path = tmp_path / "tvbox-all.json"
+        assert merge.sync_all_output(None, str(path)) is False
+        assert not path.exists()
+
+    def test_sync_all_output_incomplete_writes_nothing(self, tmp_path):
+        path = tmp_path / "tvbox-all.json"
+        bad = self._final()
+        del bad["parses"]
+        assert merge.sync_all_output(bad, str(path)) is False
+        assert not path.exists()
+        bad2 = self._final()
+        bad2["spider"] = ""
+        assert merge.sync_all_output(bad2, str(path)) is False
+        assert not path.exists()
+
+    def test_atomic_write_failure_keeps_previous(self, tmp_path):
+        path = tmp_path / "tvbox-all.json"
+        assert merge.sync_all_output(self._final(), str(path)) is True
+        before = path.read_bytes()
+        # Block the temp path with a directory so the write fails;
+        # the previously written file must survive untouched.
+        (tmp_path / "tvbox-all.json.tmp").mkdir()
+        assert merge.sync_all_output(self._final(), str(path)) is False
+        assert path.read_bytes() == before

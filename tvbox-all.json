@@ -202,6 +202,15 @@
    "filterable": 1
   },
   {
+   "key": "seed_fszy",
+   "name": "\u98de\u901f\u91c7\u96c6",
+   "type": 1,
+   "api": "https://www.feisuzyapi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "seed_hyzy",
    "name": "\u864e\u7259\u91c7\u96c6",
    "type": 1,
@@ -2605,15 +2614,6 @@
    "name": "\ud83e\udd21\u7a00\u996d\u2503\u52a8\u6f2b\ud83e\udd21",
    "type": 3,
    "api": "csp_AnimeXiFanGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174"
-  },
-  {
-   "key": "wex_AnimeCiYuanCheng",
-   "name": "\ud83e\udd21\u6b21\u5143\u2503\u52a8\u6f2b\ud83e\udd21",
-   "type": 3,
-   "api": "csp_AnimeCiYuanChengGuard",
    "searchable": 1,
    "changeable": 0,
    "jar": "http://oss4liview.moji.com/thd_file/2026/11/27/0213f017ffc1b0ffc289883771ca2c5a.jpg;md5;231915407140da7d4319728bf4266174"

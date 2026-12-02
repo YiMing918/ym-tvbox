@@ -827,3 +827,151 @@ class TestGovernParsesNoProbe:
         assert kept == parses
         assert stats["probe_skipped"] == 2
         assert stats["output"] == 2
+
+
+# ---------------------------------------------------------------------------
+# 2026-12-02 外来清单核查并入 — new seed group + categories liveness
+# (pure parts only: body verdicts and the health state transition)
+# ---------------------------------------------------------------------------
+
+class TestSeedTableExternal20261202:
+    NEW_KEYS = ["xhzy", "sjzy", "fszy", "qhzy", "kkzy", "hyzy", "dytt",
+                "tyzy", "wlzy", "jczy", "xmy", "xlzy", "xh4k", "xzzy",
+                "ryzy", "zy360", "mxmv"]
+
+    def test_seventeen_new_seeds_present(self):
+        keys = [k for k, _n, _a in merge.SEED_SITES]
+        for k in self.NEW_KEYS:
+            assert k in keys
+        assert len(keys) == 15 + 17
+
+    def test_chulian_official_source_not_merged(self):
+        # 用户拍板：初恋官源（官源类、播放待验）本轮不并。
+        apis = [a for _k, _n, a in merge.SEED_SITES]
+        assert not any("adminqt.cn" in a for a in apis)
+
+    def test_seed_keys_and_probe_keys_unique(self):
+        keys = [k for k, _n, _a in merge.SEED_SITES]
+        assert len(keys) == len(set(keys))
+        pks = [merge.probe_key(a) for _k, _n, a in merge.SEED_SITES]
+        assert len(pks) == len(set(pks))
+
+    def test_xiaohu_seed_host_is_idna_encoded(self):
+        seeds = {k: a for k, _n, a in merge.SEED_SITES}
+        assert seeds["xhzy"].startswith("http://c.xn--")
+        assert seeds["xhzy"].endswith(".icu/api.php/provide/vod/")
+
+    def test_mingxing_mv_seed_uses_source_name(self):
+        seeds = {k: (n, a) for k, n, a in merge.SEED_SITES}
+        assert seeds["mxmv"] == ("明星MV", "https://mv.wogg.link/mv/vod")
+
+
+class TestCatBodyVerdict:
+    def test_sites_config_is_alive(self):
+        v, _ = merge._cat_body_verdict(b'{"sites": [], "parses": []}')
+        assert v == "alive"
+
+    def test_urls_config_is_alive(self):
+        v, _ = merge._cat_body_verdict('{"urls": [{"name": "x"}]}')
+        assert v == "alive"
+
+    def test_html_portal_is_dead(self):
+        v, _ = merge._cat_body_verdict(
+            b"<!DOCTYPE html><html><body>portal</body></html>")
+        assert v == "dead"
+
+    def test_empty_body_is_uncertain(self):
+        assert merge._cat_body_verdict(b"  ")[0] == "uncertain"
+
+    def test_opaque_shell_body_is_uncertain(self):
+        # 加密壳的响应不是 JSON 也不是 HTML：无法从 runner 判定，
+        # 绝不能算失败。
+        assert merge._cat_body_verdict(b"aGVsbG8td29ybGQ=")[0] == \
+            "uncertain"
+
+    def test_json_without_structure_is_uncertain(self):
+        assert merge._cat_body_verdict(
+            b'{"msg": "maintenance"}')[0] == "uncertain"
+
+    def test_sites_not_a_list_is_uncertain(self):
+        assert merge._cat_body_verdict(
+            b'{"sites": null}')[0] == "uncertain"
+
+
+class TestUpdateCategoriesHealth:
+    def test_alive_clears_counter(self):
+        new, removed = merge.update_categories_health(
+            {"u": 1}, {"u": "alive"})
+        assert new == {} and removed == []
+
+    def test_uncertain_leaves_counter_untouched(self):
+        new, removed = merge.update_categories_health(
+            {"u": 1}, {"u": "uncertain"})
+        assert new == {"u": 1} and removed == []
+
+    def test_first_dead_increments(self):
+        new, removed = merge.update_categories_health(
+            {}, {"u": "dead"})
+        assert new == {"u": 1} and removed == []
+
+    def test_second_consecutive_dead_removes(self):
+        new, removed = merge.update_categories_health(
+            {"u": 1}, {"u": "dead"})
+        assert new == {} and removed == ["u"]
+
+    def test_dead_after_uncertain_gap_still_counts(self):
+        # uncertain 不清零：上一轮 dead、本轮 uncertain、下轮 dead
+        # 仍是两次确认失败（中间只是没法判定，不是活过来）。
+        new, removed = merge.update_categories_health(
+            {"u": 1}, {"u": "dead"})
+        assert removed == ["u"]
+
+    def test_counters_for_gone_urls_are_pruned(self):
+        new, removed = merge.update_categories_health(
+            {"gone": 1, "u": 0}, {"u": "alive"})
+        assert new == {} and removed == []
+
+    def test_mixed_run(self):
+        new, removed = merge.update_categories_health(
+            {"a": 1, "b": 1},
+            {"a": "dead", "b": "alive", "c": "dead", "d": "uncertain"})
+        assert removed == ["a"]
+        assert new == {"c": 1}
+
+
+class TestIriToUri:
+    def test_chinese_path_percent_encoded(self):
+        u = merge._iri_to_uri("https://17264.kstore.space/哈基米.png")
+        assert "%E5" in u and "哈" not in u
+        assert u.startswith("https://17264.kstore.space/")
+
+    def test_chinese_host_idna_encoded(self):
+        u = merge._iri_to_uri("http://宝盒接口.top")
+        assert u.startswith("http://xn--")
+
+    def test_existing_escapes_and_ascii_untouched(self):
+        u = "https://a.com/x%20y?q=1&r=%E4%B8%AD"
+        assert merge._iri_to_uri(u) == u
+
+    def test_port_and_query_preserved(self):
+        u = merge._iri_to_uri("http://a.com:8080/p?ac=list")
+        assert u == "http://a.com:8080/p?ac=list"
+
+
+class TestCatBodyVerdictJsonc:
+    def test_comment_header_config_is_alive(self):
+        body = ('// box.json\n// 说明：自动生成\n'
+                '{"sites": [{"key": "a"}], "parses": []}').encode()
+        assert merge._cat_body_verdict(body)[0] == "alive"
+
+    def test_trailing_comma_config_is_alive(self):
+        body = b'{"sites": [{"key": "a",}], "lives": [],}'
+        assert merge._cat_body_verdict(body)[0] == "alive"
+
+    def test_urls_array_sniff_is_alive(self):
+        body = b'prefix {"urls": [ {"name": "x"} ]} suffix'
+        assert merge._cat_body_verdict(body)[0] == "alive"
+
+    def test_word_sites_without_array_key_stays_uncertain(self):
+        body = b'{"msg": "no sites configured yet"}'
+        assert merge._cat_body_verdict(body)[0] == "uncertain"

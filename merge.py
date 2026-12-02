@@ -260,6 +260,9 @@ SOURCES = [
 # Peter's own live-verified CMS seed list (always probed, kept first when alive)
 SEED_SITES = [
     ("bfzy", "暴风资源", "https://bfzyapi.com/api.php/provide/vod/"),
+    # 2026-12-02 audit: the owner's main anime line was missing from
+    # the product entirely (live-verified the same day, ~49,888 items).
+    ("bdzy", "百度资源", "https://api.apibdzy.com/api.php/provide/vod/"),
     ("lzzy", "量子资源", "https://cj.lziapi.com/api.php/provide/vod/"),
     ("snzy", "索尼资源", "https://suoniapi.com/api.php/provide/vod/"),
     ("sdzy", "闪电资源", "https://sdzyapi.com/api.php/provide/vod/"),
@@ -271,7 +274,10 @@ SEED_SITES = [
     ("ffzy", "非凡资源", "https://cj.ffzyapi.com/api.php/provide/vod/"),
     ("mdzy", "魔都动漫", "https://www.mdzyapi.com/api.php/provide/vod/"),
     ("ikun", "ikun资源", "https://ikunzyapi.com/api.php/provide/vod/"),
-    ("ukzy", "U酷资源", "https://api.ukuapi.com/api.php/provide/vod/"),
+    # 2026-12-02 audit: api.ukuapi.com survives only as a 301 redirect
+    # to the new host; ship the new host directly (probe_key folds the
+    # old host onto it, so stale upstream copies dedupe into this one).
+    ("ukzy", "U酷资源", "https://api.ukuapi88.com/api.php/provide/vod/"),
     ("taopian", "淘片资源", "https://taopianapi.com/cjapi/mc/vod/json.html"),
 ]
 SEED_LIVES = [
@@ -327,10 +333,27 @@ _PROBE_PARAMS = {"ac", "ids", "at", "pg", "t", "wd", "type", "area",
                  "order"}
 
 
+# Retired CMS hosts folded onto their successors for identity
+# (2026-12-02 audit): api.ukuapi.com only 301-redirects to
+# api.ukuapi88.com now. Without the fold the same station ships
+# twice — the seed on the new host and a stale upstream copy on the
+# old one — because their probe keys differ.
+_API_HOST_FOLDS = {"api.ukuapi.com": "api.ukuapi88.com"}
+
+
 def probe_key(api):
     n = norm_api(api)
     try:
         p = urlsplit(n)
+        if (p.hostname or "") in _API_HOST_FOLDS:
+            userinfo, _, hostport = p.netloc.rpartition("@")
+            _, _, port = hostport.partition(":")
+            netloc = _API_HOST_FOLDS[p.hostname] \
+                + ((":" + port) if port else "")
+            if userinfo:
+                netloc = userinfo + "@" + netloc
+            n = urlunsplit((p.scheme, netloc, p.path, p.query, ""))
+            p = urlsplit(n)
         if not p.query:
             return n
         kept = [(k, v) for k, v in parse_qsl(p.query,
@@ -474,11 +497,42 @@ def _ascii_url(url):
 LIVES_PROBE_WINDOW = 24
 
 
+def _live_get_fallback(url, headers, timeout):
+    """One tiny ranged GET -> ("alive"|"dead"|"uncertain"|"fail", detail).
+
+    A server that answers is judged by its answer: 404/410 is a dead
+    candidate, any other status means a server is there ("uncertain"
+    is left for the caller to interpret). "fail" means the GET also
+    produced no HTTP response at all (network-level failure).
+    """
+    try:
+        h = dict(headers)
+        h["Range"] = "bytes=0-1023"
+        req = urllib.request.Request(url, headers=h)
+        with urlopen(req, timeout=timeout) as r:
+            r.read(2048)
+        return "alive", "GET ok"
+    except urllib.error.HTTPError as e:
+        if e.code in (404, 410):
+            return "dead", f"HTTP {e.code} on GET"
+        return "uncertain", f"HTTP {e.code} on GET"
+    except Exception as e:
+        return "fail", f"GET failed: {e}"
+
+
 def _live_attempt(url, ua, timeout):
     """One probe attempt -> ("alive"|"dead"|"uncertain", detail).
 
-    "dead" here is only a *candidate*: an HTTP 404/410 answer. Anything
-    where the network itself may be at fault stays "uncertain".
+    "dead" here is only a *candidate*: an HTTP 404/410 answer, a
+    permanent DNS failure, or — new with the 2026-12-02 audit — a
+    network-level failure on BOTH transports. Some playlist hosts
+    refuse or drop HEAD while serving GET fine (xhztv), so a HEAD
+    that never got an HTTP response is retried as a ranged GET
+    before judging; only when the GET also fails without any HTTP
+    response (refused / reset / timeout / TLS mismatch, all of
+    which the app hits identically when fetching the playlist)
+    does the attempt count as dead. probe_live still requires two
+    agreeing attempts before anything is dropped.
     """
     url = _ascii_url(url)
     headers = {"User-Agent": ua} if ua else UA
@@ -492,19 +546,14 @@ def _live_attempt(url, ua, timeout):
             return "dead", f"HTTP {e.code}"
         if e.code in (405, 501):
             # Server refuses HEAD: fall back to a tiny ranged GET.
-            try:
-                h = dict(headers)
-                h["Range"] = "bytes=0-1023"
-                req = urllib.request.Request(url, headers=h)
-                with urlopen(req, timeout=timeout) as r:
-                    r.read(2048)
+            # The server DID answer HEAD, so a network-level GET
+            # failure here is flakiness, not death ("uncertain").
+            v, d = _live_get_fallback(url, headers, timeout)
+            if v == "fail":
+                return "uncertain", d
+            if v == "alive":
                 return "alive", "GET ok (HEAD refused)"
-            except urllib.error.HTTPError as e2:
-                if e2.code in (404, 410):
-                    return "dead", f"HTTP {e2.code} on GET"
-                return "uncertain", f"HTTP {e2.code} on GET"
-            except Exception as e2:
-                return "uncertain", f"GET failed: {e2}"
+            return v, d
         # 401/403/5xx: a server answered, so the address is not provably
         # dead (CDN/WAF blocks and upstream errors look exactly like this).
         return "uncertain", f"HTTP {e.code}"
@@ -512,9 +561,15 @@ def _live_attempt(url, ua, timeout):
         reason = str(getattr(e, "reason", e))
         if _dns_is_dead(reason):
             return "dead", f"DNS: {reason}"
-        return "uncertain", f"URLError: {reason}"
+        v, d = _live_get_fallback(url, headers, timeout)
+        if v == "fail":
+            return "dead", f"HEAD and GET both failed ({reason}; {d})"
+        return v, d
     except Exception as e:
-        return "uncertain", f"{type(e).__name__}: {e}"
+        v, d = _live_get_fallback(url, headers, timeout)
+        if v == "fail":
+            return "dead", f"HEAD and GET both failed ({e}; {d})"
+        return v, d
 
 
 def probe_live(url, ua="", timeout=4):
@@ -598,6 +653,61 @@ def govern_lives(candidates, probe_enabled=True):
         kept = survivors
     stats["output"] = len(kept)
     return kept, stats
+
+
+# Playlists whose shipping URL is a proxy wrapper that has died
+# while the origin still serves the file (2026-12-02 audit): the
+# down.nigx.cn wrapper answers 403 for the Kimentanm playlist, the
+# origin repo is alive and the raw file answers fine. Keyed by the
+# origin's host/path suffix — wrappers come in two shapes, nested
+# URLs (https://proxy/https://host/path) and path prefixes
+# (https://down.nigx.cn/host/path), and both end with the origin
+# suffix. Valued by (name, origin URL): every entry pointing at
+# that origin through any wrapper is rewritten to the origin, and
+# duplicates created by the rewrite merge into the first one.
+_LIVE_ORIGIN_FIXUPS = {
+    "raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u":
+        ("Kimentanm",
+         "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"),
+}
+
+
+def _live_fixup_for(url):
+    u = str(url)
+    i = max(u.rfind("http://"), u.rfind("https://"))
+    target = u[i:] if i > 0 else u
+    for suffix, fix in _LIVE_ORIGIN_FIXUPS.items():
+        if target == suffix or target.endswith("/" + suffix):
+            return fix
+    return None
+
+
+def fixup_lives(candidates):
+    """Apply _LIVE_ORIGIN_FIXUPS to merged lives candidates.
+
+    Returns a new list; entries not matching a fixup target pass
+    through untouched (same objects, same order)."""
+    out, produced = [], set()
+    for e in candidates:
+        if isinstance(e, dict):
+            fix = _live_fixup_for(e.get("url", ""))
+            if fix:
+                name, url = fix
+                if url in produced:
+                    print(f"[lives-fixup] {e.get('name', '?')}: same "
+                          f"playlist as {name} behind a dead proxy; "
+                          f"merged into the origin entry")
+                    continue
+                produced.add(url)
+                ne = dict(e)
+                ne["name"] = name
+                ne["url"] = url
+                print(f"[lives-fixup] {e.get('name', '?')}: dead proxy "
+                      f"wrapper replaced with origin {_log_url(url)}")
+                out.append(ne)
+                continue
+        out.append(e)
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -759,6 +869,96 @@ def clean_parses(parses):
             stats["flag_entries_after"] += len(p["flag"])
     stats["output"] = len(cleaned)
     return cleaned, stats
+
+
+def _parse_attempt(url):
+    """One probe of a parse endpoint (plain GET, URL as shipped) ->
+    ("alive"|"dead", detail). "dead" is only a candidate.
+
+    Parse endpoints live on small personal servers whose death
+    signature is that they stop answering altogether (2026-12-02
+    audit: 25 of the 26 dead parses produced no HTTP response at
+    all — timeouts, resets, refused connections, TLS failures —
+    and the 26th answered 502 through a proxy whose backend is
+    gone). So a dead candidate is: 404/410, 502/503, or any
+    network-level failure. Any other HTTP answer means a server
+    is there and counts as alive: a healthy parse endpoint
+    routinely refuses, redirects or returns an error payload to
+    a bare request with no video URL in it.
+    """
+    try:
+        req = urllib.request.Request(_ascii_url(url), headers=UA)
+        with urlopen(req, timeout=8) as r:
+            r.read(2048)
+        return "alive", "GET ok"
+    except urllib.error.HTTPError as e:
+        if e.code in (404, 410, 502, 503):
+            return "dead", f"HTTP {e.code}"
+        return "alive", f"HTTP {e.code}"
+    except Exception as e:
+        return "dead", f"{type(e).__name__}: {e}"
+
+
+def govern_parses(parses, probe_enabled=True):
+    """Probe cleaned parses and drop the confirmed dead.
+
+    Same discipline as the CMS and dependency probes: a parallel
+    first pass, then dead candidates are re-probed slowly, and an
+    entry is dropped only when the confirmation also says dead —
+    one jittery minute cannot kill a live endpoint (calibration
+    against the 2026-12-02 audit's hand-tested list: every dead
+    entry failed every attempt; every live one answered within
+    two). Pseudo entries (Demo/Web aggregators) are not URLs and
+    are never probed. Jitter-safe floor, as for lives: probing
+    never empties a non-empty list.
+    """
+    stats = {"input": len(parses), "dropped_probe_dead": 0,
+             "probe_alive": 0, "probe_skipped": 0, "output": 0}
+    if not probe_enabled:
+        stats["probe_skipped"] = len(parses)
+        stats["output"] = len(parses)
+        print(f"[parses] probe skipped (MERGE_SKIP_PARSES_PROBE); "
+              f"{len(parses)} entries kept after cleaning")
+        return parses, stats
+    targets = [p for p in parses
+               if not _parse_is_pseudo(p)
+               and isinstance(p.get("url"), str)]
+    if not targets:
+        stats["output"] = len(parses)
+        return parses, stats
+    verdicts, details = {}, {}
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for p, (v, d) in zip(targets, ex.map(
+                lambda e: _parse_attempt(e["url"]), targets)):
+            verdicts[id(p)] = v
+            details[id(p)] = d
+    dead_cand = [p for p in targets if verdicts[id(p)] == "dead"]
+    if dead_cand:
+        print(f"[parses] confirming {len(dead_cand)} dead candidates slowly")
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            for p, (v, d) in zip(dead_cand, ex.map(
+                    lambda e: _parse_attempt(e["url"]), dead_cand)):
+                if v != "dead":
+                    verdicts[id(p)] = "alive"
+                    details[id(p)] = f"retry: {d}"
+    dropped = {id(p) for p in targets if verdicts[id(p)] == "dead"}
+    if dropped and len(dropped) == len(targets):
+        print("[parses] WARNING: probing would drop every parse; "
+              "keeping all cleaned entries instead (jitter-safe floor)",
+              file=sys.stderr)
+        dropped = set()
+    out = []
+    for p in parses:
+        if id(p) in dropped:
+            stats["dropped_probe_dead"] += 1
+            print(f"[parses-drop:probe_dead] {p.get('name', '?')}: "
+                  f"{_log_url(p.get('url', ''))} ({details[id(p)]})")
+            continue
+        out.append(p)
+    stats["probe_alive"] = sum(1 for p in targets
+                               if verdicts[id(p)] == "alive")
+    stats["output"] = len(out)
+    return out, stats
 
 
 def valid_cfg(got):
@@ -1273,6 +1473,13 @@ def main():
     # entries, and capping first meant the slots they freed were
     # never backfilled from position 41 onwards.
     parses, pstats = clean_parses(parses)
+    # Probe BEFORE the cap (2026-12-02 audit): cleaning only checked
+    # address shape, so 26 of 40 shipped parses were dead endpoints
+    # eating the whole quota. Confirmed-dead entries are dropped
+    # first and live ones beyond position 40 backfill the slots.
+    parses, parprobe = govern_parses(
+        parses,
+        probe_enabled=os.environ.get("MERGE_SKIP_PARSES_PROBE", "") != "1")
     parses = parses[:40]
     print(f"[parses] url governance: dropped "
           f"{pstats['dropped_invalid_url'] + pstats['dropped_loopback_private'] + pstats['dropped_placeholder']} "
@@ -1291,6 +1498,9 @@ def main():
           f"[fixed {pstats['flag_values_fixed']}, empty dropped "
           f"{pstats['flag_entries_dropped']}, deduped "
           f"{pstats['flag_entries_deduped']}])")
+    print(f"[parses] probe: {parprobe['probe_alive']} alive, "
+          f"{parprobe['dropped_probe_dead']} confirmed-dead dropped, "
+          f"{parprobe['probe_skipped']} skipped")
 
     lives_candidates, seen_l = [], set()
 
@@ -1314,6 +1524,7 @@ def main():
             if u and _live_key(l) not in seen_l:
                 seen_l.add(_live_key(l))
                 lives_candidates.append(l)
+    lives_candidates = fixup_lives(lives_candidates)
     lives, lstats = govern_lives(
         lives_candidates,
         probe_enabled=os.environ.get("MERGE_SKIP_LIVES_PROBE", "") != "1")
@@ -1370,7 +1581,16 @@ def main():
 
     top_spider, first_cand = "", ""
     _skip_probe = os.environ.get("MERGE_SKIP_DEP_PROBE", "") == "1"
-    for _tag, _cfg, _base in cfgs:
+    # Spider preference (2026-12-02 audit): the walk tries wex
+    # FIRST, ahead of source priority. fm stays first for sites,
+    # but its spider is a jar snapshot frozen on an image host
+    # (build 2026-11-22) — as the global engine it would pin the
+    # product to that snapshot forever. wex's spider URL carries
+    # its build date in the path and tracks the current jar
+    # (2026-11-27 at audit time). All other sources keep their
+    # relative priority order (sorted() is stable).
+    _spider_order = sorted(cfgs, key=lambda c: 0 if c[0] == "wex" else 1)
+    for _tag, _cfg, _base in _spider_order:
         cand = _cfg.get("spider", "")
         if not isinstance(cand, str) or not cand:
             continue

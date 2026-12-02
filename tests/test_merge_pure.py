@@ -768,3 +768,62 @@ class TestCollectJarPins:
         ns = {"key": "k", "jar": "http://j.com/a.jar"}
         assert merge.govern_jar(ns) is True
         assert ns["jar"] == "http://j.com/a.jar;md5;pin9"
+
+
+# ---------------------------------------------------------------------------
+# 2026-12-02 audit fixes — seed table, host fold, lives fixup,
+# parses probe governance (disabled path only: no network here)
+# ---------------------------------------------------------------------------
+
+class TestSeedTable20261202:
+    def test_baidu_seed_present(self):
+        seeds = {k: a for k, _n, a in merge.SEED_SITES}
+        assert seeds["bdzy"] == \
+            "https://api.apibdzy.com/api.php/provide/vod/"
+
+    def test_uku_seed_uses_new_host(self):
+        seeds = {k: a for k, _n, a in merge.SEED_SITES}
+        assert seeds["ukzy"].startswith("https://api.ukuapi88.com/")
+
+
+class TestProbeKeyHostFold:
+    def test_retired_uku_host_folds_onto_successor(self):
+        assert merge.probe_key(
+            "https://api.ukuapi.com/api.php/provide/vod/") == \
+            merge.probe_key(
+                "https://api.ukuapi88.com/api.php/provide/vod/")
+
+    def test_other_hosts_untouched(self):
+        assert merge.probe_key("https://api.ukuapi88.com/vod/?ac=list") == \
+            "https://api.ukuapi88.com/vod"
+
+
+class TestFixupLives:
+    NIGX = ("https://down.nigx.cn/raw.githubusercontent.com/"
+            "Kimentanm/aptv/master/m3u/iptv.m3u")
+    RAW = ("https://raw.githubusercontent.com/"
+           "Kimentanm/aptv/master/m3u/iptv.m3u")
+
+    def test_proxy_wrapped_playlist_rewritten_and_merged(self):
+        out = merge.fixup_lives([
+            {"name": "Gather「果」", "url": self.NIGX},
+            {"name": "Kimentanm", "url": self.NIGX},
+            {"name": "other", "url": "https://live.a.com/x.m3u"},
+        ])
+        assert [e["name"] for e in out] == ["Kimentanm", "other"]
+        assert out[0]["url"] == self.RAW
+
+    def test_unrelated_entries_pass_through_untouched(self):
+        entries = [{"name": "a", "url": "https://live.a.com/x.m3u"},
+                   "not-a-dict"]
+        assert merge.fixup_lives(entries) == entries
+
+
+class TestGovernParsesNoProbe:
+    def test_probe_disabled_keeps_everything(self):
+        parses = [{"name": "a", "url": "https://jx.a.com/?url="},
+                  {"name": "Demo", "type": 3, "url": "Demo"}]
+        kept, stats = merge.govern_parses(parses, probe_enabled=False)
+        assert kept == parses
+        assert stats["probe_skipped"] == 2
+        assert stats["output"] == 2

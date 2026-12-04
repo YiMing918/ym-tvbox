@@ -6,8 +6,39 @@
 
 **直达链接**：[配置地址（点开就是成品）](https://raw.githubusercontent.com/YiMing918/ym-tvbox/main/peter_tvbox_pro.json) · [下载最新版存档包](https://github.com/YiMing918/ym-tvbox/releases/latest)
 
+## 直接用（打开就能复制）
+
+三份配置的地址都摆在这里，复制哪条用哪条（内容每天自动更新，地址不变）：
+
+**主配置（在用的就是这条）**
+
+```
+https://raw.githubusercontent.com/YiMing918/ym-tvbox/main/peter_tvbox_pro.json
+```
+
+国内网络拉这个地址很慢或打不开时，用加速地址（内容完全一致）：
+
+```
+https://gh-proxy.com/https://raw.githubusercontent.com/YiMing918/ym-tvbox/main/peter_tvbox_pro.json
+```
+
+**分类版（27 条原站订阅一条条排好，想自己挑源的订这个）**
+
+```
+https://raw.githubusercontent.com/YiMing918/ym-tvbox/main/tvbox-categories.json
+```
+
+**总和版（与主配置同一批验活料，一个地址全搞定）**
+
+```
+https://raw.githubusercontent.com/YiMing918/ym-tvbox/main/tvbox-all.json
+```
+
+三份的区别、各自适合谁，见下方「先选下载文件」和文末「2026-12-02 审计与新增文件」两节；第一次填的照「使用方式一」一步步来。
+
 ## 目录
 
+- [直接用（打开就能复制）](#直接用打开就能复制)
 - [先分清两个地方](#先分清两个地方新手最容易懵的就是这条线)
 - [这是什么、成品里有什么](#这是什么成品里有什么)
 - [来源与原作者](#来源与原作者)

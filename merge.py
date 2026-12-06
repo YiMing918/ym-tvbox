@@ -173,8 +173,9 @@ def _log_url(url, limit=80):
                 port = None
             netloc = p.hostname + ((f":{port}") if port else "")
             s = urlunsplit((p.scheme, netloc, p.path, p.query, ""))
-    except Exception:
-        pass
+    except Exception as e:
+        # 不再裸吞：清洗失败至少留一行日志（不打印原串，它可能带 userinfo）
+        print(f"[log-url] sanitize failed ({e}); falling back to raw prefix")
     return s[:limit]
 
 

@@ -2748,32 +2748,6 @@
    }
   },
   {
-   "name": "\u5256\u4e91",
-   "type": 0,
-   "url": "https://www.pouyun.com/?url=",
-   "ext": {
-    "flag": [
-     "qq",
-     "\u817e\u8baf",
-     "qiyi",
-     "\u7231\u5947\u827a",
-     "\u5947\u827a",
-     "youku",
-     "\u4f18\u9177",
-     "mgtv",
-     "\u8292\u679c",
-     "letv",
-     "\u4e50\u89c6",
-     "pptv",
-     "PPTV",
-     "sohu",
-     "bilibili",
-     "\u54d4\u54e9\u54d4\u54e9",
-     "\u54d4\u54e9"
-    ]
-   }
-  },
-  {
    "name": "freejson",
    "type": 0,
    "url": "https://h5.freejson.xyz/player/?url="

@@ -1045,6 +1045,58 @@ def resolve_site_refs(s, base):
     return ns
 
 
+# 画质诚实口径（2026-12-12 借 hebijunge「测不到真 2160p 不标 4K」）：
+# 本管线不实测播放画质（只探 CMS 存活/依赖存活），上游站名里的
+# 4K/2160 是未经实测的宣称，一律降标为「网盘」（这类站实为网盘
+# 蜘蛛站），不许把上游广告词当实测结论发给用户。
+QUALITY_CLAIM_RE = re.compile(r"(?i)2160\s*p?|4\s*k")
+RENAMED_QUALITY_CLAIMS = []
+
+
+def honest_name(name):
+    new = QUALITY_CLAIM_RE.sub("网盘", str(name or ""))
+    if new != str(name or ""):
+        RENAMED_QUALITY_CLAIMS.append((str(name), new))
+    return new
+
+
+def build_evidence(run_date, sites, prev_sites, report, verdicts,
+                   parses_n, lives_n, renamed):
+    """实测证据（借 hebijunge probe/ 口径）：本轮站数带进出名单、
+    CMS 探活判定分布、每来源计数、画质宣称降标名单。纯函数。"""
+    cur = {s.get("key"): s.get("name") for s in sites}
+    prev = {s.get("key"): s.get("name")
+            for s in prev_sites if isinstance(s, dict)}
+    in_names = [cur[k] for k in cur if k not in prev]
+    out_names = [prev[k] for k in prev if k not in cur]
+    dist = {}
+    for v in verdicts.values():
+        dist[v] = dist.get(v, 0) + 1
+    ev = {
+        "run_date": run_date,
+        "counts": {"sites": len(sites), "parses": parses_n,
+                   "lives": lives_n, "prev_sites": len(prev)},
+        "per_source": dict(sorted(report.items())),
+        "cms_probe": {"probed": len(verdicts), "verdicts": dist},
+        "in_out": {"in": in_names, "out": out_names},
+        "quality_claims_renamed": [
+            {"from": a, "to": b} for a, b in renamed],
+        "quality_note": "本管线只探存活不测画质；站名 4K/2160 宣称"
+                        "未经实测，一律降标网盘（测不到真 2160p 不标 4K）",
+    }
+    md = ["# ym-tvbox 实测证据（%s）" % run_date, "",
+          "站 %d（上轮 %d）/ 解析 %d / 直播 %d。CMS 探活 %d 个端点：%s。" % (
+              len(sites), len(prev), parses_n, lives_n, len(verdicts),
+              "，".join("%s %d" % kv for kv in sorted(dist.items()))),
+          "", "每来源计数：%s" % ev["per_source"], "",
+          "新进 %d：%s" % (len(in_names), in_names or "无"), "",
+          "出局 %d：%s" % (len(out_names), out_names or "无"), "",
+          "画质宣称降标 %d 个（4K/2160 未实测→网盘）：%s" % (
+              len(renamed), [a for a, _ in renamed] or "无"), "",
+          ev["quality_note"] + "。", ""]
+    return "\n".join(md), ev
+
+
 def clean_sites(cfg):
     """Normalise one config's site list in place: non-object entries
     are dropped (they used to crash s.get()), and "type" is normalised
@@ -1752,6 +1804,8 @@ def main():
         used_keys.add(key)
         ns = dict(s)
         ns["key"] = key
+        if ns.get("name"):
+            ns["name"] = honest_name(ns["name"])
         inherited = False
         if ns.get("type", 0) >= 3 and not ns.get("jar") and spider:
             ns["jar"] = spider
@@ -1848,6 +1902,7 @@ def main():
     # must not silently disable this fuse via prev_n=0 — abort the
     # run instead (the corrupt file is left untouched either way).
     prev_n = 0
+    prev_sites = []
     if os.path.exists(OUTPUT):
         try:
             with open(OUTPUT, encoding="utf-8") as f:
@@ -1856,6 +1911,7 @@ def main():
                     and isinstance(prev.get("sites"), list)):
                 raise ValueError("previous output has no sites list")
             prev_n = len(prev["sites"])
+            prev_sites = prev["sites"]
         except Exception as e:
             print(f"[abort] previous {OUTPUT} exists but is unreadable "
                   f"({e}); refusing to run without the regression fuse",
@@ -2063,6 +2119,23 @@ def main():
         return 1
     print(f"[done] {len(sites)} sites, {len(parses)} parses, {len(lives)} lives -> {OUTPUT}")
     print("[done] per source:", report)
+    # 实测证据随仓（probe/）：报站数带进出名单+探活分布+降标名单
+    try:
+        run_date = time.strftime("%Y-%m-%d", time.gmtime())
+        ev_md, ev = build_evidence(run_date, sites, prev_sites, report,
+                                   verdicts, len(parses), len(lives),
+                                   RENAMED_QUALITY_CLAIMS)
+        os.makedirs("probe", exist_ok=True)
+        with open("probe/evidence-latest.md", "w", encoding="utf-8") as f:
+            f.write(ev_md)
+        with open("probe/evidence-latest.json", "w", encoding="utf-8") as f:
+            json.dump(ev, f, ensure_ascii=False, indent=1)
+        print(f"[evidence] probe/evidence-latest.md "
+              f"(in {len(ev['in_out']['in'])}, out {len(ev['in_out']['out'])}, "
+              f"renamed {len(RENAMED_QUALITY_CLAIMS)})")
+    except Exception as e:
+        print(f"[evidence] WARNING: evidence write failed ({e})",
+              file=sys.stderr)
     if TLS_FAILED_HOSTS:
         print(f"[tls] {len(TLS_FAILED_HOSTS)} host(s) failed TLS "
               f"verification this run (treated as failures, no "

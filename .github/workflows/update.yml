@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 # 手动触发与定时运行互斥排队，避免两轮同时推送互相覆盖
 concurrency:
@@ -90,3 +91,12 @@ jobs:
           else
             echo "仓库近期有活动，无需心跳提交"
           fi
+
+      - name: 失败留痕（开 issue，不覆盖好配置）
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          num=$(gh issue list --search "TVBox 自动更新失败 in:title state:open" --json number --jq '.[0].number // empty')
+          body="本轮自动更新失败，上一版好配置未被覆盖。运行记录：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} 。下一轮定时运行会自动重试。"
+          if [ -n "$num" ]; then gh issue comment "$num" --body "$body"; else gh issue create --title "⚠️ TVBox 自动更新失败（待处理）" --body "$body"; fi

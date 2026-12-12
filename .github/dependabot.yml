@@ -1,0 +1,7 @@
+# Actions 依赖自动跟进：每周检查 action 新版并开 PR（2026-12-12 全自动验收补）
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

@@ -47,10 +47,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- peter_tvbox_pro.json; then
+          if git diff --quiet -- peter_tvbox_pro.json probe/ && [ -z "$(git status --porcelain -- probe/)" ]; then
             echo "No changes in merged config."
           else
-            git add peter_tvbox_pro.json
+            git add peter_tvbox_pro.json probe/
             git commit -m "Auto-update merged TVBox config"
             pushed=0
             for i in 1 2 3; do

@@ -1043,3 +1043,27 @@ class TestAllOutput:
         (tmp_path / "tvbox-all.json.tmp").mkdir()
         assert merge.sync_all_output(self._final(), str(path)) is False
         assert path.read_bytes() == before
+
+
+# ---------------------------------------------------------------------------
+# 画质诚实口径 + 实测证据（2026-12-12）
+# ---------------------------------------------------------------------------
+class TestHonestNameAndEvidence:
+    def test_4k_claim_renamed(self):
+        merge.RENAMED_QUALITY_CLAIMS.clear()
+        assert merge.honest_name("👽️┆玩偶┆4K") == "👽️┆玩偶┆网盘"
+        assert merge.honest_name("某站2160P") == "某站网盘"
+        assert merge.honest_name("普通影视") == "普通影视"
+        assert len(merge.RENAMED_QUALITY_CLAIMS) == 2
+
+    def test_build_evidence_in_out(self):
+        md, ev = merge.build_evidence(
+            "2026-12-12",
+            [{"key": "a", "name": "甲"}, {"key": "b", "name": "乙"}],
+            [{"key": "a", "name": "甲"}, {"key": "c", "name": "丙"}],
+            {"seed": 2}, {"x": "alive", "y": "dead", "z": "uncertain"},
+            23, 8, [("玩偶4K", "玩偶网盘")])
+        assert ev["in_out"] == {"in": ["乙"], "out": ["丙"]}
+        assert ev["cms_probe"]["verdicts"] == {
+            "alive": 1, "dead": 1, "uncertain": 1}
+        assert "玩偶4K" in md and ev["counts"]["sites"] == 2

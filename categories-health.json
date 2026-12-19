@@ -1,7 +1,5 @@
 {
-  "fails": {
-    "https://cdn.jsdelivr.net/gh/lege0001/TVbox@refs/heads/main/TV/dj.json": 1
-  },
-  "updated": "2026-12-18T22:13:20Z",
+  "fails": {},
+  "updated": "2026-12-19T00:48:22Z",
   "version": 1
 }

@@ -1,6 +1,6 @@
 # ym-tvbox 实测证据（2026-12-19）
 
-站 219（上轮 219）/ 解析 23 / 直播 8。CMS 探活 39 个端点：alive 25，dead 8，uncertain 6。
+站 219（上轮 219）/ 解析 23 / 直播 8。CMS 探活 39 个端点：alive 24，dead 8，uncertain 7。
 
 每来源计数：{'fm': 42, 'k4': 0, 'my': 101, 'og': 0, 'org': 0, 'seed': 24, 'wex': 52}
 

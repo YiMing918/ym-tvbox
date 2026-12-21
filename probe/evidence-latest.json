@@ -1,5 +1,5 @@
 {
- "run_date": "2026-12-20",
+ "run_date": "2026-12-21",
  "counts": {
   "sites": 219,
   "parses": 23,
@@ -18,8 +18,8 @@
  "cms_probe": {
   "probed": 39,
   "verdicts": {
-   "alive": 24,
-   "uncertain": 7,
+   "alive": 25,
+   "uncertain": 6,
    "dead": 8
   }
  },
@@ -315,8 +315,8 @@
  ],
  "categories_probe": {
   "probed": 120,
-  "alive": 118,
-  "uncertain": 2,
+  "alive": 117,
+  "uncertain": 3,
   "dead_confirmed": 0,
   "removed": []
  },

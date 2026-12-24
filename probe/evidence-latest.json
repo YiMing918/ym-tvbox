@@ -2,7 +2,7 @@
  "run_date": "2026-12-24",
  "counts": {
   "sites": 219,
-  "parses": 23,
+  "parses": 21,
   "lives": 8,
   "prev_sites": 219
  },
@@ -16,9 +16,9 @@
   "wex": 52
  },
  "cms_probe": {
-  "probed": 37,
+  "probed": 39,
   "verdicts": {
-   "alive": 23,
+   "alive": 25,
    "uncertain": 6,
    "dead": 8
   }
@@ -269,6 +269,10 @@
    "to": "👽┃玩偶┃网盘①"
   },
   {
+   "from": "💖┃花卷┃4K💖·1号VIP源",
+   "to": "💖┃花卷┃网盘💖·1号VIP源"
+  },
+  {
    "from": "玩偶 • 4K·潇洒",
    "to": "玩偶 • 网盘·潇洒"
   },
@@ -309,15 +313,27 @@
    "to": "👽玩偶哥哥┃网盘弹幕·饭太硬"
   },
   {
-   "from": "💖┃花卷┃4K💖·二月红接口",
-   "to": "💖┃花卷┃网盘💖·二月红接口"
+   "from": "💖┃简搜┃4K💖·1号VIP源",
+   "to": "💖┃简搜┃网盘💖·1号VIP源"
+  },
+  {
+   "from": "💖┃至臻┃4K💖·1号VIP源",
+   "to": "💖┃至臻┃网盘💖·1号VIP源"
+  },
+  {
+   "from": "💖┃剧透┃4K💖·1号VIP源",
+   "to": "💖┃剧透┃网盘💖·1号VIP源"
+  },
+  {
+   "from": "种子 • 4K·潇洒",
+   "to": "种子 • 网盘·潇洒"
   }
  ],
  "categories_probe": {
   "probed": 120,
-  "alive": 117,
-  "uncertain": 3,
-  "dead_confirmed": 0,
+  "alive": 112,
+  "uncertain": 6,
+  "dead_confirmed": 2,
   "removed": []
  },
  "zero_contrib_sources": [

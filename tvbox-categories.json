@@ -1,1 +1,476 @@
-{"urls": [{"name": "影视·主力单仓｜王二小 newwex（jar 2026-11-27）", "url": "https://9280.kstore.vip/newwex.json"}, {"name": "影视·主力单仓｜王二小 aiwex（备用域）", "url": "https://9280.kstore.space/aiwex.json"}, {"name": "影视·多仓聚合｜九仓订阅（每日自动更新）", "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/多仓订阅.json"}, {"name": "影视·多仓聚合｜拾光多仓", "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/shiguang.json"}, {"name": "影视·单仓｜老刘备（234 站）", "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/laoliubei.json"}, {"name": "影视·单仓｜肥猫（40 站）", "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/feimao.json"}, {"name": "影视·单仓｜4K小盒子（53 站）", "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/4k.json"}, {"name": "影视·单仓｜讴歌（12 站）", "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/ouge.json"}, {"name": "影视·单仓｜jsm 全家桶（162 站）", "url": "https://mnyuer.github.io/tvbox-manager/static/clean/jsm.json"}, {"name": "影视·单仓｜小马（62 站）", "url": "https://szyyds.cn/tv/x.json"}, {"name": "影视·单仓｜摸鱼儿（104 站）", "url": "http://fish.y456y.com"}, {"name": "影视·单仓｜OK海豚常规（225 站）", "url": "https://gitlab.com/jixiejishu/HKL/-/raw/main/ok海豚常规.json"}, {"name": "影视·单仓｜健康家用（64 站）", "url": "https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json"}, {"name": "影视·单仓｜小米 demo（44 站）", "url": "https://raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json"}, {"name": "影视·单仓｜周J（26 站）", "url": "https://raw.githubusercontent.com/zhoujck/config/main/box"}, {"name": "影视·单仓｜南风 XC（加密壳）", "url": "https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json"}, {"name": "影视·单仓｜小盒子（54 站）", "url": "http://xhztv.top/xhz"}, {"name": "影视·单仓｜挺好（48 站）", "url": "https://ztha.top/TVBox/thdjk.json"}, {"name": "直播·多仓｜MyTV（直播+影视，每日自动更新）", "url": "https://cdn.jsdelivr.net/gh/amygoTV/MyTV@master/aizheteng_v2.json"}, {"name": "影视·单仓｜海豚智能接口（OK海豚 py 版，与常规版互为备份）", "url": "https://gitlab.com/jixiejishu/HKL/-/raw/main/智能接口.json"}, {"name": "影视·单仓｜裤佬线路（加密壳，App 内贴地址用，还在更新）", "url": "https://raw.githubusercontent.com/Jsnzkpg/Jsnzkpg/Jsnzkpg/Jsnzkpg"}, {"name": "影视·单仓｜哈吉米（164 站，独有站多，维护存疑）", "url": "https://17264.kstore.space/哈基米.png"}, {"name": "影视·单仓｜clun（101 站，无网盘标记）", "url": "https://clun.top/box.json"}, {"name": "影视·单仓｜clun张佬（30 站）", "url": "https://clun.top/aa.json"}, {"name": "影视·单仓｜clunPG（79 站，网盘为主）", "url": "https://clun.top/jsm.json"}, {"name": "影视·单仓｜宝盒（77 站，Gitee 仓维护）", "url": "http://宝盒接口.top"}, {"name": "影视·单仓｜时光 svip（约 246 站，维护存疑）", "url": "https://jiekou.netlify.app/svip.json"}, {"name": "影视·单仓｜FongMI线路（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/0827.json"}, {"name": "影视·单仓｜香雅晴线（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/xyq254245/xyqonlinerule@main/XYQTVBox.json"}, {"name": "影视·单仓｜高天流云（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/js.json"}, {"name": "影视·单仓｜高天流云 No.1（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/0821.json"}, {"name": "影视·单仓｜高天流云 PG（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/0825.json"}, {"name": "影视·单仓｜心魔在线（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/yw88075/tvbox@main/yw.json"}, {"name": "影视·单仓｜月光📚在线（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/guot55/yg@main/max.json"}, {"name": "影视·单仓｜胜寒线路（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/hanhan8127/TVBox@main/hanXC.json"}, {"name": "影视·单仓｜老刘备线路（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/liu673cn/box@main/m.json"}, {"name": "影视·单仓｜X4菠菜园（lhw828 收录）", "url": "https://0.wudaozhe.net/5/x4.json"}, {"name": "影视·单仓｜X4菠菜园少儿（lhw828 收录）", "url": "https://0.wudaozhe.net/5/tv%E5%B0%91%E5%84%BF.json"}, {"name": "影视·单仓｜自用版本（lhw828 收录）", "url": "https://xiaolong69.github.io/tv/1.json"}, {"name": "影视·单仓｜自用仓库（lhw828 收录）", "url": "http://raw.liucn.cc/box/dc.txt"}, {"name": "影视·单仓｜我的云盘-自用（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/yangxiaoge/tvbox_cust@master/tvbox/alist/cust_littleyang.json"}, {"name": "影视·单仓｜老刘备m（lhw828 收录）", "url": "https://raw.liucn.cc/box/m.json"}, {"name": "影视·单仓｜高天流云 XYQ（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/XYQ.json"}, {"name": "影视·单仓｜香雅情（lhw828 收录）", "url": "https://play.iptv365.org/%E9%A6%99%E9%9B%85%E6%83%85/api.json"}, {"name": "影视·单仓｜ray（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/dxawi/0@main/0.json"}, {"name": "影视·单仓｜天微（lhw828 收录）", "url": "https://play.iptv365.org/%E5%A4%A9%E5%BE%AE/api.json"}, {"name": "影视·单仓｜dxawi（lhw828 收录）", "url": "https://dxawi.github.io/0/0.json"}, {"name": "影视·单仓｜开心软件（lhw828 收录）", "url": "https://play.iptv365.org/%E5%A4%A9%E5%A4%A9%E5%BC%80%E5%BF%83/api.json"}, {"name": "影视·单仓｜未知（lhw828 收录）", "url": "https://play.iptv365.org/%E6%88%8F%E6%9B%B2%E9%9F%B3%E4%B9%90/api.json"}, {"name": "影视·单仓｜白嫖（lhw828 收录）", "url": "https://play.iptv365.org/%E7%99%BD%E5%AB%96/api.json"}, {"name": "影视·单仓｜南风（lhw828 收录）", "url": "https://play.iptv365.org/%E5%8D%97%E9%A3%8E/api.json"}, {"name": "影视·单仓｜宝盒备用（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/guot55/yg@main/pg/bh.json"}, {"name": "影视·单仓｜短剧仓库（lhw828 收录）", "url": "https://play.iptv365.org/%E7%9F%AD%E5%89%A7%E9%A2%91%E9%81%93/api.json"}, {"name": "影视·单仓｜机缘巧盒凯弟（lhw828 收录）", "url": "https://jihulab.com/jyqhkd1/kai/-/raw/main/%E6%9C%BA%E7%BC%98%E5%B7%A7%E7%9B%92%E5%87%AF%E5%BC%9F.json"}, {"name": "影视·单仓｜菜妮丝（lhw828 收录）", "url": "https://tv.xn--yhqu5zs87a.top"}, {"name": "影视·单仓｜潇洒（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/qist/tvbox@refs/heads/master/xiaosa/api.json"}, {"name": "影视·单仓｜自用版本备用（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/xiaolong69/tv@main/1.json"}, {"name": "影视·单仓｜我的py(可下载本地使用)（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/yangxiaoge/tvbox_cust@master/tvbox/PyramidStore/plugin/app/example.json"}, {"name": "影视·单仓｜180189单仓(备用)（lhw828 收录）", "url": "https://5.180189.com/api.php?act=config"}, {"name": "影视·单仓｜高天流云 FTY（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/0826.json"}, {"name": "影视·单仓｜老张线路（lhw828 收录）", "url": "https://zhangqun1818.serv00.net/zq/api.json"}, {"name": "影视·单仓｜乐哥短剧（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/lege0001/TVbox@refs/heads/main/TV/dj.json"}, {"name": "影视·单仓｜盒子迷2026（lhw828 收录）", "url": "https://xn--i8sz35d1yr.top/%E7%A6%81%E6%AD%A2%E8%B4%A9%E5%8D%96"}, {"name": "影视·单仓｜分享者（lhw828 收录）", "url": "https://cdn.jsdelivr.net/gh/maoystv/6@main/001.json"}, {"name": "影视·单仓｜星微Vip（lhw828 收录）", "url": "https://7337.kstore.vip/xw/%E6%B5%8B%E8%AF%95%E5%8B%BF%E4%BC%A0"}, {"name": "影视·单仓｜牛二线路（lhw828 收录）", "url": "https://9280.kstore.space/wex.json"}, {"name": "影视·单仓｜唐门-wex(vip)（lhw828 收录）", "url": "https://9280.kstore.vip/wex.json"}, {"name": "影视·单仓｜讴歌线路（lhw828 收录）", "url": "http://tv.nxog.top/m/111.php?ou=%E5%85%AC%E4%BC%97%E5%8F%B7%E6%AC%A7%E6%AD%8C"}, {"name": "影视·单仓｜机缘巧盒凯弟1（lhw828 收录）", "url": "https://jihulab.com/jyqhkd/kd/-/raw/main/kai.json"}, {"name": "影视·单仓｜夏夏影视（lhw828 收录）", "url": "https://11405.kstore.space/xiaye/qk4k.json"}, {"name": "影视·单仓｜唐门-ai(王二小)（lhw828 收录）", "url": "http://ai.xn--4kq62z5rby2qupq9ub.top"}, {"name": "影视·单仓｜唐门-aiwex(vip)（lhw828 收录）", "url": "https://9280.kstore.vip/aiwex.json"}, {"name": "影视·单仓｜唐门-new(987)（lhw828 收录）", "url": "http://new.999888987.xyz"}, {"name": "影视·单仓｜唐门-tv(123)（lhw828 收录）", "url": "http://tv.999888123.xyz"}, {"name": "影视·单仓｜软件小哥（lhw828 收录）", "url": "http://47.96.82.41:5188/svip/svip.json"}, {"name": "影视·单仓｜唐门-tvbox(王二小)（lhw828 收录）", "url": "http://tvbox.xn--4kq62z5rby2qupq9ub.top"}, {"name": "影视·单仓｜唐门-new(123)（lhw828 收录）", "url": "http://new.999888123.xyz"}, {"name": "影视·单仓｜唐门-tv(987)（lhw828 收录）", "url": "http://tv.999888987.xyz"}, {"name": "影视·单仓｜科技长青（lhw828 收录）", "url": "https://13413.kstore.space/tv/changqing.json"}, {"name": "影视·单仓｜真心（lhw828 收录）", "url": "https://www.252035.xyz/z/FongMi.json"}, {"name": "影视·单仓｜嗷呜2线（lhw828 收录）", "url": "https://9763.kstore.vip/aowu.json"}, {"name": "影视·单仓｜PG⚪（lhw828 收录）", "url": "https://www.252035.xyz/p/jsm.json"}, {"name": "影视·单仓｜动漫专属（lhw828 收录）", "url": "https://www.yingm.cc/dm/dm.json"}, {"name": "影视·单仓｜唐门-new(王二小)（lhw828 收录）", "url": "http://new.xn--4kq62z5rby2qupq9ub.top"}, {"name": "影视·单仓｜游魂┃动漫城（lhw828 收录）", "url": "https://www.iyouhun.com/tv/dmc"}, {"name": "影视·单仓｜幸福年年（lhw828 收录）", "url": "http://150.158.52.248/tgyg/bbm.json"}, {"name": "影视·单仓｜游魂┃短剧（lhw828 收录）", "url": "https://www.iyouhun.com/tv/dj"}, {"name": "影视·单仓｜摸 鱼（lhw828 收录）", "url": "http://xn--ihqu10cn4c.xn--v4q818bf34b.top"}, {"name": "影视·单仓｜游魂┃哈基米（lhw828 收录）", "url": "https://www.iyouhun.com/tv/hjm"}, {"name": "影视·单仓｜俊佬top98（lhw828 收录）", "url": "http://home.jundie.top:81/top98.json"}, {"name": "影视·单仓｜游魂┃余生（lhw828 收录）", "url": "https://www.iyouhun.com/tv/ys"}, {"name": "影视·单仓｜游魂┃王二小（lhw828 收录）", "url": "https://www.iyouhun.com/tv/wex"}, {"name": "影视·单仓｜游魂┃嗷呜（lhw828 收录）", "url": "https://www.iyouhun.com/tv/aowu"}, {"name": "影视·单仓｜游魂┃饭太硬（lhw828 收录）", "url": "https://www.iyouhun.com/tv/fty"}, {"name": "影视·单仓｜游魂┃驸马（lhw828 收录）", "url": "https://www.iyouhun.com/tv/fuma"}, {"name": "影视·单仓｜宝盒接口（lhw828 收录）", "url": "http://xn--6orr3pi6g9uu.top"}, {"name": "影视·单仓｜游魂┃PG（lhw828 收录）", "url": "https://www.iyouhun.com/tv/pg"}, {"name": "影视·单仓｜游魂┃肥猫（lhw828 收录）", "url": "https://www.iyouhun.com/tv/fm"}, {"name": "影视·单仓｜游魂┃王二小(新)（lhw828 收录）", "url": "https://www.iyouhun.com/tv/newwex"}, {"name": "影视·单仓｜游魂┃小米（lhw828 收录）", "url": "https://www.iyouhun.com/tv/xiaomi"}, {"name": "影视·单仓｜游魂┃二月红（lhw828 收录）", "url": "https://www.iyouhun.com/tv/eyh"}, {"name": "影视·单仓｜游魂┃真心（lhw828 收录）", "url": "https://www.iyouhun.com/tv/zx"}, {"name": "影视·单仓｜游魂┃摸鱼（lhw828 收录）", "url": "https://www.iyouhun.com/tv/my"}, {"name": "影视·单仓｜刺桐娱乐（lhw828 收录）", "url": "https://www.cttv.vip/ys/json/ctys.json"}, {"name": "影视·单仓｜124.71.19.220单仓(备用)（lhw828 收录）", "url": "http://124.71.19.220/c/1"}, {"name": "影视·单仓｜游魂┃高天流云（lhw828 收录）", "url": "https://www.iyouhun.com/tv/gtly"}, {"name": "影视·单仓｜刺刺音乐（lhw828 收录）", "url": "https://d.kstore.dev/download/4684/hgrc.json"}, {"name": "影视·单仓｜游魂┃东篱（lhw828 收录）", "url": "https://www.iyouhun.com/tv/dongli"}, {"name": "影视·单仓｜游魂┃牛播一（lhw828 收录）", "url": "https://www.iyouhun.com/tv/nb"}, {"name": "影视·单仓｜游魂┃菜妮丝（lhw828 收录）", "url": "https://www.iyouhun.com/tv/lns"}, {"name": "影视·单仓｜白茶杯狐（106 站，御TV 对照收录）", "url": "https://www.ls660.com/TV/chabeihu.json"}, {"name": "影视·单仓｜小虎斑261108（88 站，御TV 对照收录）", "url": "https://aly2.tuchuangyun.top/autoupload/3wmba/other/tv/tigers/xhb201108.json"}, {"name": "影视·单仓｜星河4K（82 站，御TV 对照收录）", "url": "https://woyou.pro/tv"}, {"name": "影视·单仓｜QIST jsm（152 站，原仓地址，御TV 对照收录）", "url": "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json"}, {"name": "影视·单仓｜毛驴 tw（115 站，原仓地址，御TV 对照收录）", "url": "https://raw.githubusercontent.com/vcloudc/tvbox/main/tw/api.json"}, {"name": "影视·单仓｜安亿（541 站大仓，更新 12-04，御TV 对照收录）", "url": "https://cnb.cool/ayrjk/tvbox/-/git/raw/main/api.json"}, {"name": "影视·单仓｜老猫迷（121 站，御TV 对照收录）", "url": "https://d.kstore.dev/download/12020/t4.json"}, {"name": "影视·单仓｜letian1650（78 站/41 解析/29 直播，御TV 对照收录）", "url": "https://raw.githubusercontent.com/letian1650/mybox/main/m.json"}, {"name": "影视·单仓｜OK内部（80 站，游魂分发，御TV 对照收录）", "url": "https://www.iyouhun.com/tv/oktv"}, {"name": "影视·单仓｜分享者 fxz（173 站，游魂分发，御TV 对照收录）", "url": "https://www.iyouhun.com/tv/fxz"}]}
+{
+  "urls": [
+    {
+      "name": "影视·主力单仓｜王二小 newwex（jar 2026-11-27）",
+      "url": "https://9280.kstore.vip/newwex.json"
+    },
+    {
+      "name": "影视·主力单仓｜王二小 aiwex（备用域）",
+      "url": "https://9280.kstore.space/aiwex.json"
+    },
+    {
+      "name": "影视·多仓聚合｜九仓订阅（每日自动更新）",
+      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/多仓订阅.json"
+    },
+    {
+      "name": "影视·多仓聚合｜拾光多仓",
+      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/shiguang.json"
+    },
+    {
+      "name": "影视·单仓｜老刘备（234 站）",
+      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/laoliubei.json"
+    },
+    {
+      "name": "影视·单仓｜肥猫（40 站）",
+      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/feimao.json"
+    },
+    {
+      "name": "影视·单仓｜4K小盒子（53 站）",
+      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/4k.json"
+    },
+    {
+      "name": "影视·单仓｜讴歌（12 站）",
+      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/ouge.json"
+    },
+    {
+      "name": "影视·单仓｜jsm 全家桶（162 站）",
+      "url": "https://mnyuer.github.io/tvbox-manager/static/clean/jsm.json"
+    },
+    {
+      "name": "影视·单仓｜小马（62 站）",
+      "url": "https://szyyds.cn/tv/x.json"
+    },
+    {
+      "name": "影视·单仓｜摸鱼儿（104 站）",
+      "url": "http://fish.y456y.com"
+    },
+    {
+      "name": "影视·单仓｜OK海豚常规（225 站）",
+      "url": "https://gitlab.com/jixiejishu/HKL/-/raw/main/ok海豚常规.json"
+    },
+    {
+      "name": "影视·单仓｜健康家用（64 站）",
+      "url": "https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json"
+    },
+    {
+      "name": "影视·单仓｜小米 demo（44 站）",
+      "url": "https://raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json"
+    },
+    {
+      "name": "影视·单仓｜周J（26 站）",
+      "url": "https://raw.githubusercontent.com/zhoujck/config/main/box"
+    },
+    {
+      "name": "影视·单仓｜南风 XC（加密壳）",
+      "url": "https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json"
+    },
+    {
+      "name": "影视·单仓｜小盒子（54 站）",
+      "url": "http://xhztv.top/xhz"
+    },
+    {
+      "name": "影视·单仓｜挺好（48 站）",
+      "url": "https://ztha.top/TVBox/thdjk.json"
+    },
+    {
+      "name": "直播·多仓｜MyTV（直播+影视，每日自动更新）",
+      "url": "https://cdn.jsdelivr.net/gh/amygoTV/MyTV@master/aizheteng_v2.json"
+    },
+    {
+      "name": "影视·单仓｜海豚智能接口（OK海豚 py 版，与常规版互为备份）",
+      "url": "https://gitlab.com/jixiejishu/HKL/-/raw/main/智能接口.json"
+    },
+    {
+      "name": "影视·单仓｜裤佬线路（加密壳，App 内贴地址用，还在更新）",
+      "url": "https://raw.githubusercontent.com/Jsnzkpg/Jsnzkpg/Jsnzkpg/Jsnzkpg"
+    },
+    {
+      "name": "影视·单仓｜哈吉米（164 站，独有站多，维护存疑）",
+      "url": "https://17264.kstore.space/哈基米.png"
+    },
+    {
+      "name": "影视·单仓｜clun（101 站，无网盘标记）",
+      "url": "https://clun.top/box.json"
+    },
+    {
+      "name": "影视·单仓｜clun张佬（30 站）",
+      "url": "https://clun.top/aa.json"
+    },
+    {
+      "name": "影视·单仓｜clunPG（79 站，网盘为主）",
+      "url": "https://clun.top/jsm.json"
+    },
+    {
+      "name": "影视·单仓｜宝盒（77 站，Gitee 仓维护）",
+      "url": "http://宝盒接口.top"
+    },
+    {
+      "name": "影视·单仓｜时光 svip（约 246 站，维护存疑）",
+      "url": "https://jiekou.netlify.app/svip.json"
+    },
+    {
+      "name": "影视·单仓｜FongMI线路（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/0827.json"
+    },
+    {
+      "name": "影视·单仓｜香雅晴线（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/xyq254245/xyqonlinerule@main/XYQTVBox.json"
+    },
+    {
+      "name": "影视·单仓｜高天流云（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/js.json"
+    },
+    {
+      "name": "影视·单仓｜高天流云 No.1（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/0821.json"
+    },
+    {
+      "name": "影视·单仓｜高天流云 PG（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/0825.json"
+    },
+    {
+      "name": "影视·单仓｜心魔在线（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/yw88075/tvbox@main/yw.json"
+    },
+    {
+      "name": "影视·单仓｜月光📚在线（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/guot55/yg@main/max.json"
+    },
+    {
+      "name": "影视·单仓｜胜寒线路（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/hanhan8127/TVBox@main/hanXC.json"
+    },
+    {
+      "name": "影视·单仓｜老刘备线路（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/liu673cn/box@main/m.json"
+    },
+    {
+      "name": "影视·单仓｜X4菠菜园（lhw828 收录）",
+      "url": "https://0.wudaozhe.net/5/x4.json"
+    },
+    {
+      "name": "影视·单仓｜X4菠菜园少儿（lhw828 收录）",
+      "url": "https://0.wudaozhe.net/5/tv%E5%B0%91%E5%84%BF.json"
+    },
+    {
+      "name": "影视·单仓｜自用版本（lhw828 收录）",
+      "url": "https://xiaolong69.github.io/tv/1.json"
+    },
+    {
+      "name": "影视·单仓｜自用仓库（lhw828 收录）",
+      "url": "http://raw.liucn.cc/box/dc.txt"
+    },
+    {
+      "name": "影视·单仓｜我的云盘-自用（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/yangxiaoge/tvbox_cust@master/tvbox/alist/cust_littleyang.json"
+    },
+    {
+      "name": "影视·单仓｜老刘备m（lhw828 收录）",
+      "url": "https://raw.liucn.cc/box/m.json"
+    },
+    {
+      "name": "影视·单仓｜高天流云 XYQ（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/XYQ.json"
+    },
+    {
+      "name": "影视·单仓｜香雅情（lhw828 收录）",
+      "url": "https://play.iptv365.org/%E9%A6%99%E9%9B%85%E6%83%85/api.json"
+    },
+    {
+      "name": "影视·单仓｜ray（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/dxawi/0@main/0.json"
+    },
+    {
+      "name": "影视·单仓｜天微（lhw828 收录）",
+      "url": "https://play.iptv365.org/%E5%A4%A9%E5%BE%AE/api.json"
+    },
+    {
+      "name": "影视·单仓｜开心软件（lhw828 收录）",
+      "url": "https://play.iptv365.org/%E5%A4%A9%E5%A4%A9%E5%BC%80%E5%BF%83/api.json"
+    },
+    {
+      "name": "影视·单仓｜未知（lhw828 收录）",
+      "url": "https://play.iptv365.org/%E6%88%8F%E6%9B%B2%E9%9F%B3%E4%B9%90/api.json"
+    },
+    {
+      "name": "影视·单仓｜白嫖（lhw828 收录）",
+      "url": "https://play.iptv365.org/%E7%99%BD%E5%AB%96/api.json"
+    },
+    {
+      "name": "影视·单仓｜南风（lhw828 收录）",
+      "url": "https://play.iptv365.org/%E5%8D%97%E9%A3%8E/api.json"
+    },
+    {
+      "name": "影视·单仓｜宝盒备用（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/guot55/yg@main/pg/bh.json"
+    },
+    {
+      "name": "影视·单仓｜短剧仓库（lhw828 收录）",
+      "url": "https://play.iptv365.org/%E7%9F%AD%E5%89%A7%E9%A2%91%E9%81%93/api.json"
+    },
+    {
+      "name": "影视·单仓｜机缘巧盒凯弟（lhw828 收录）",
+      "url": "https://jihulab.com/jyqhkd1/kai/-/raw/main/%E6%9C%BA%E7%BC%98%E5%B7%A7%E7%9B%92%E5%87%AF%E5%BC%9F.json"
+    },
+    {
+      "name": "影视·单仓｜菜妮丝（lhw828 收录）",
+      "url": "https://tv.xn--yhqu5zs87a.top"
+    },
+    {
+      "name": "影视·单仓｜潇洒（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/qist/tvbox@refs/heads/master/xiaosa/api.json"
+    },
+    {
+      "name": "影视·单仓｜自用版本备用（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/xiaolong69/tv@main/1.json"
+    },
+    {
+      "name": "影视·单仓｜我的py(可下载本地使用)（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/yangxiaoge/tvbox_cust@master/tvbox/PyramidStore/plugin/app/example.json"
+    },
+    {
+      "name": "影视·单仓｜180189单仓(备用)（lhw828 收录）",
+      "url": "https://5.180189.com/api.php?act=config"
+    },
+    {
+      "name": "影视·单仓｜高天流云 FTY（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/0826.json"
+    },
+    {
+      "name": "影视·单仓｜老张线路（lhw828 收录）",
+      "url": "https://zhangqun1818.serv00.net/zq/api.json"
+    },
+    {
+      "name": "影视·单仓｜乐哥短剧（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/lege0001/TVbox@refs/heads/main/TV/dj.json"
+    },
+    {
+      "name": "影视·单仓｜盒子迷2026（lhw828 收录）",
+      "url": "https://xn--i8sz35d1yr.top/%E7%A6%81%E6%AD%A2%E8%B4%A9%E5%8D%96"
+    },
+    {
+      "name": "影视·单仓｜分享者（lhw828 收录）",
+      "url": "https://cdn.jsdelivr.net/gh/maoystv/6@main/001.json"
+    },
+    {
+      "name": "影视·单仓｜星微Vip（lhw828 收录）",
+      "url": "https://7337.kstore.vip/xw/%E6%B5%8B%E8%AF%95%E5%8B%BF%E4%BC%A0"
+    },
+    {
+      "name": "影视·单仓｜牛二线路（lhw828 收录）",
+      "url": "https://9280.kstore.space/wex.json"
+    },
+    {
+      "name": "影视·单仓｜唐门-wex(vip)（lhw828 收录）",
+      "url": "https://9280.kstore.vip/wex.json"
+    },
+    {
+      "name": "影视·单仓｜讴歌线路（lhw828 收录）",
+      "url": "http://tv.nxog.top/m/111.php?ou=%E5%85%AC%E4%BC%97%E5%8F%B7%E6%AC%A7%E6%AD%8C"
+    },
+    {
+      "name": "影视·单仓｜机缘巧盒凯弟1（lhw828 收录）",
+      "url": "https://jihulab.com/jyqhkd/kd/-/raw/main/kai.json"
+    },
+    {
+      "name": "影视·单仓｜夏夏影视（lhw828 收录）",
+      "url": "https://11405.kstore.space/xiaye/qk4k.json"
+    },
+    {
+      "name": "影视·单仓｜唐门-ai(王二小)（lhw828 收录）",
+      "url": "http://ai.xn--4kq62z5rby2qupq9ub.top"
+    },
+    {
+      "name": "影视·单仓｜唐门-aiwex(vip)（lhw828 收录）",
+      "url": "https://9280.kstore.vip/aiwex.json"
+    },
+    {
+      "name": "影视·单仓｜唐门-new(987)（lhw828 收录）",
+      "url": "http://new.999888987.xyz"
+    },
+    {
+      "name": "影视·单仓｜唐门-tv(123)（lhw828 收录）",
+      "url": "http://tv.999888123.xyz"
+    },
+    {
+      "name": "影视·单仓｜软件小哥（lhw828 收录）",
+      "url": "http://47.96.82.41:5188/svip/svip.json"
+    },
+    {
+      "name": "影视·单仓｜唐门-tvbox(王二小)（lhw828 收录）",
+      "url": "http://tvbox.xn--4kq62z5rby2qupq9ub.top"
+    },
+    {
+      "name": "影视·单仓｜唐门-new(123)（lhw828 收录）",
+      "url": "http://new.999888123.xyz"
+    },
+    {
+      "name": "影视·单仓｜唐门-tv(987)（lhw828 收录）",
+      "url": "http://tv.999888987.xyz"
+    },
+    {
+      "name": "影视·单仓｜科技长青（lhw828 收录）",
+      "url": "https://13413.kstore.space/tv/changqing.json"
+    },
+    {
+      "name": "影视·单仓｜真心（lhw828 收录）",
+      "url": "https://www.252035.xyz/z/FongMi.json"
+    },
+    {
+      "name": "影视·单仓｜嗷呜2线（lhw828 收录）",
+      "url": "https://9763.kstore.vip/aowu.json"
+    },
+    {
+      "name": "影视·单仓｜PG⚪（lhw828 收录）",
+      "url": "https://www.252035.xyz/p/jsm.json"
+    },
+    {
+      "name": "影视·单仓｜动漫专属（lhw828 收录）",
+      "url": "https://www.yingm.cc/dm/dm.json"
+    },
+    {
+      "name": "影视·单仓｜唐门-new(王二小)（lhw828 收录）",
+      "url": "http://new.xn--4kq62z5rby2qupq9ub.top"
+    },
+    {
+      "name": "影视·单仓｜游魂┃动漫城（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/dmc"
+    },
+    {
+      "name": "影视·单仓｜幸福年年（lhw828 收录）",
+      "url": "http://150.158.52.248/tgyg/bbm.json"
+    },
+    {
+      "name": "影视·单仓｜游魂┃短剧（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/dj"
+    },
+    {
+      "name": "影视·单仓｜摸 鱼（lhw828 收录）",
+      "url": "http://xn--ihqu10cn4c.xn--v4q818bf34b.top"
+    },
+    {
+      "name": "影视·单仓｜游魂┃哈基米（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/hjm"
+    },
+    {
+      "name": "影视·单仓｜俊佬top98（lhw828 收录）",
+      "url": "http://home.jundie.top:81/top98.json"
+    },
+    {
+      "name": "影视·单仓｜游魂┃余生（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/ys"
+    },
+    {
+      "name": "影视·单仓｜游魂┃王二小（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/wex"
+    },
+    {
+      "name": "影视·单仓｜游魂┃嗷呜（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/aowu"
+    },
+    {
+      "name": "影视·单仓｜游魂┃饭太硬（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/fty"
+    },
+    {
+      "name": "影视·单仓｜游魂┃驸马（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/fuma"
+    },
+    {
+      "name": "影视·单仓｜宝盒接口（lhw828 收录）",
+      "url": "http://xn--6orr3pi6g9uu.top"
+    },
+    {
+      "name": "影视·单仓｜游魂┃PG（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/pg"
+    },
+    {
+      "name": "影视·单仓｜游魂┃肥猫（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/fm"
+    },
+    {
+      "name": "影视·单仓｜游魂┃王二小(新)（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/newwex"
+    },
+    {
+      "name": "影视·单仓｜游魂┃小米（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/xiaomi"
+    },
+    {
+      "name": "影视·单仓｜游魂┃二月红（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/eyh"
+    },
+    {
+      "name": "影视·单仓｜游魂┃真心（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/zx"
+    },
+    {
+      "name": "影视·单仓｜游魂┃摸鱼（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/my"
+    },
+    {
+      "name": "影视·单仓｜刺桐娱乐（lhw828 收录）",
+      "url": "https://www.cttv.vip/ys/json/ctys.json"
+    },
+    {
+      "name": "影视·单仓｜124.71.19.220单仓(备用)（lhw828 收录）",
+      "url": "http://124.71.19.220/c/1"
+    },
+    {
+      "name": "影视·单仓｜游魂┃高天流云（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/gtly"
+    },
+    {
+      "name": "影视·单仓｜刺刺音乐（lhw828 收录）",
+      "url": "https://d.kstore.dev/download/4684/hgrc.json"
+    },
+    {
+      "name": "影视·单仓｜游魂┃东篱（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/dongli"
+    },
+    {
+      "name": "影视·单仓｜游魂┃菜妮丝（lhw828 收录）",
+      "url": "https://www.iyouhun.com/tv/lns"
+    },
+    {
+      "name": "影视·单仓｜白茶杯狐（106 站，御TV 对照收录）",
+      "url": "https://www.ls660.com/TV/chabeihu.json"
+    },
+    {
+      "name": "影视·单仓｜小虎斑261108（88 站，御TV 对照收录）",
+      "url": "https://aly2.tuchuangyun.top/autoupload/3wmba/other/tv/tigers/xhb201108.json"
+    },
+    {
+      "name": "影视·单仓｜星河4K（82 站，御TV 对照收录）",
+      "url": "https://woyou.pro/tv"
+    },
+    {
+      "name": "影视·单仓｜QIST jsm（152 站，原仓地址，御TV 对照收录）",
+      "url": "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json"
+    },
+    {
+      "name": "影视·单仓｜毛驴 tw（115 站，原仓地址，御TV 对照收录）",
+      "url": "https://raw.githubusercontent.com/vcloudc/tvbox/main/tw/api.json"
+    },
+    {
+      "name": "影视·单仓｜安亿（541 站大仓，更新 12-04，御TV 对照收录）",
+      "url": "https://cnb.cool/ayrjk/tvbox/-/git/raw/main/api.json"
+    },
+    {
+      "name": "影视·单仓｜老猫迷（121 站，御TV 对照收录）",
+      "url": "https://d.kstore.dev/download/12020/t4.json"
+    },
+    {
+      "name": "影视·单仓｜letian1650（78 站/41 解析/29 直播，御TV 对照收录）",
+      "url": "https://raw.githubusercontent.com/letian1650/mybox/main/m.json"
+    },
+    {
+      "name": "影视·单仓｜OK内部（80 站，游魂分发，御TV 对照收录）",
+      "url": "https://www.iyouhun.com/tv/oktv"
+    },
+    {
+      "name": "影视·单仓｜分享者 fxz（173 站，游魂分发，御TV 对照收录）",
+      "url": "https://www.iyouhun.com/tv/fxz"
+    }
+  ]
+}

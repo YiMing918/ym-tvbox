@@ -1,7 +1,5 @@
 {
-  "fails": {
-    "https://cdn.jsdelivr.net/gh/dxawi/0@main/0.json": 1
-  },
-  "updated": "2026-12-25T01:31:48Z",
+  "fails": {},
+  "updated": "2026-12-25T22:13:28Z",
   "version": 1
 }

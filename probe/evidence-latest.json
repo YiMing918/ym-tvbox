@@ -1,5 +1,5 @@
 {
- "run_date": "2026-12-25",
+ "run_date": "2026-12-26",
  "counts": {
   "sites": 219,
   "parses": 19,
@@ -18,8 +18,8 @@
  "cms_probe": {
   "probed": 39,
   "verdicts": {
-   "alive": 25,
-   "uncertain": 6,
+   "alive": 24,
+   "uncertain": 7,
    "dead": 8
   }
  },
@@ -330,13 +330,11 @@
   }
  ],
  "categories_probe": {
-  "probed": 118,
+  "probed": 117,
   "alive": 113,
   "uncertain": 4,
-  "dead_confirmed": 1,
-  "removed": [
-   "影视·单仓｜ray（lhw828 收录）"
-  ]
+  "dead_confirmed": 0,
+  "removed": []
  },
  "zero_contrib_sources": [
   "k4",

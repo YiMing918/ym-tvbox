@@ -435,7 +435,7 @@ def adult_drop_reason(site):
 # 顺序即优先级：种子排在上游 lives 前面，探活死掉的自动出局。
 SEED_LIVES = [
     {"name": "直播·Guovin", "type": 0, "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u", "ua": "okhttp/3.15"},
-    {"name": "直播·lhw828", "type": 0, "url": "https://raw.githubusercontent.com/lhw828/tvbox-sources/main/subscriptions/iptv_own.m3u", "ua": "okhttp/3.15"},
+    {"name": "直播·lhw828", "type": 0, "url": "https://cdn.jsdelivr.net/gh/lhw828/tvbox-sources@main/subscriptions/iptv_own.m3u", "ua": "okhttp/3.15"},
     {"name": "直播·CCSH", "type": 0, "url": "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/live_lite.m3u", "ua": "okhttp/3.15"},
     {"name": "直播·myIPTV", "type": 0, "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u", "ua": "okhttp/3.15"},
     {"name": "直播·1080精选", "type": 0, "url": "https://raw.githubusercontent.com/XU-Boqing/iptv-dedup/main/live_lite_dedup.m3u", "ua": "okhttp/3.15"},

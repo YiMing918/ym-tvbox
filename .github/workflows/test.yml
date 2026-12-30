@@ -1,9 +1,10 @@
 name: Pure-function tests
 
-# 只跑 merge.py 纯函数测试，不碰现有的合并 workflow（update.yml）。
+# 只跑 merge.py 纯函数测试；update.yml 每日管线以本文件为 test-gate 前置。
 # paths 过滤：每天机器人只改 peter_tvbox_pro.json 的提交不会触发，
 # 只有 merge.py / tests / 本文件变动时才跑，不浪费 Actions 额度。
 on:
+  workflow_call:  # 供 update.yml 作 test-gate 前置：测试红了管线不跑、不产出
   workflow_dispatch:
   push:
     paths:

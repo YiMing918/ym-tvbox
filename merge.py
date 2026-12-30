@@ -365,28 +365,85 @@ SEED_SITES = [
     # 种子一样每天探活、活着优先保留。初恋官源（官源类，播放可能回
     # 官方网页）经用户拍板本轮不并；明星MV 按来源口径以站名并入。
     ("xhzy", "小胡资源", idn("http://c.小胡.icu/api.php/provide/vod/")),
-    ("sjzy", "四九资源", "https://49zy1.com/api.php/provide/vod/?ac=list"),
     ("fszy", "飞速采集", "https://www.feisuzyapi.com/api.php/provide/vod/?ac=list"),
-    ("qhzy", "奇虎采集", "https://caiji.qhzyapi.com/api.php/provide/vod/"),
-    ("kkzy", "可可采集", "https://kekezy1.com/api.php/provide/vod/?ac=list"),
     ("hyzy", "虎牙采集", "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8"),
     ("dytt", "电影天堂", "http://caiji.dyttzyapi.com/api.php/provide/vod"),
-    ("tyzy", "天涯", "http://tyyszy.com/api.php/provide/vod"),
-    ("wlzy", "卧龙资源", "https://wolongzyw.com/api.php/provide/vod/?ac=list"),
-    ("jczy", "金蝉采集", "https://zy.jinchancaiji.com/api.php/provide/vod"),
-    ("xmy", "小绵阳", "https://vs.okcdn100.top/api.php/provide/vod"),
+    ("tyzy", "天涯", "https://tyyszyapi.com/api.php/provide/vod/"),  # 2026-12-30 换现行域名（78,823 条、当日在更；禁搜，见 NO_SEARCH_HOSTS）
     ("xlzy", "新浪资源", "http://api.xinlangapi.com/xinlangapi.php/provide/vod/"),
     ("xh4k", "小胡4K", "http://xh1.xn--yetu07f.icu/api.php/provide/vod/"),
-    ("xzzy", "熊掌高清", "https://xzcjz.com/api.php/provide/vod"),
     ("ryzy", "如意影视", "https://cj.rycjapi.com/api.php/provide/vod"),
     ("zy360", "360短剧", "https://360zy.com/api.php/provide/vod"),
     ("mxmv", "明星MV", "https://mv.wogg.link/mv/vod"),
+    # 2026-12-30 全网全球 CMS 扫描补强（总量/最新更新当日实测）：
+    # 吉吉 85,410 / 西瓜（抓取 403 不等于死，Actions 探活判）/
+    # 巨量 364,501（元数据最全）/ 爱奇艺资源 73,143 /
+    # 金鹰 122,315 / 速播 122,250（与光速/极速同 122k 家族，
+    # 公开版多留作播放 CDN 冗余）/ 无尽 128,515（直链 m3u8，禁搜）。
+    # 同批剔除死种子：四九/奇虎/可可/熊掌/小绵阳/卧龙/金蝉
+    # （DNS 不可解析或 404，与旧管线连接失败互证）。
+    ("jjzy", "吉吉资源", "https://caiji.jjzyapi.com/api.php/provide/vod/"),
+    ("xgzy", "西瓜资源", "https://caiji.xgzyapi.com/api.php/provide/vod/"),
+    ("jlzy", "巨量资源", "https://api.juliang.live/api/provide/vod"),
+    ("iqzy", "爱奇艺资源", "https://iqiyizyapi.com/api.php/provide/vod/"),
+    ("jyzy", "金鹰资源", "https://jyzyapi.com/provide/vod/"),
+    ("subo", "速播资源", "https://subocj.com/api.php/provide/vod/"),
+    ("wjzy", "无尽资源", "https://api.wujinapi.net/api.php/provide/vod/"),
 ]
+
+# 禁搜站（2026-12-30 实测：闪电/天涯明确回「暂不支持搜索」，无尽
+# wd 疑被忽略，快车同类）：分类浏览保留，searchable/quickSearch
+# 必须标 0，免得壳里全局搜索对它干等超时。种子与上游同站都适用。
+NO_SEARCH_HOSTS = ("sdzyapi.com", "tyyszyapi.com", "tyyszy.com",
+                   "wujinapi.net", "wujinapi.cc", "wujinapi.me",
+                   "wujinapi.com", "kczyapi.com", "kuaichezy.org")
+
+
+def is_no_search_api(api):
+    host = (urlsplit(str(api or "")).hostname or "").lower()
+    return any(host == h or host.endswith("." + h)
+               for h in NO_SEARCH_HOSTS)
+
+
+# 成人守卫（公开仓零成人，机械执行不靠上游自觉）：站名/key/api
+# 命中成人专站标记整站丢弃并记账。只看站名与地址，不看分类——
+# 普通 CMS 站内可能有伦理分类，那不等于成人专站（公开版不冒充
+# 纯净版，分类过滤是私人仓的事）；「伦理」二字本身不入词表，
+# 免得误杀正常站名。
+ADULT_NAME_KEYS = ("成人", "黄色仓库", "色情", "情色", "三级片",
+                   "午夜成人", "麻豆", "番号", "杏吧", "adult",
+                   "porn", "xxx", "18+", "av专区", "福利姬")
+ADULT_DROPPED = []
+
+
+def adult_drop_reason(site):
+    """成人专站判定：命中返回原因串，否则 None。纯函数。"""
+    if not isinstance(site, dict):
+        return None
+    name = str(site.get("name") or "").lower()
+    key = str(site.get("key") or "").lower()
+    api = str(site.get("api") or "").lower()
+    for k in ADULT_NAME_KEYS:
+        if k in name or k in key:
+            return "adult_name:" + k
+    for k in ("adult", "porn", "xxx", "adultiptv", "mycamtv"):
+        if k in api:
+            return "adult_api:" + k
+    return None
+
+# 直播多上游种子（2026-12-30 全网全球扫后扩收，与私人仓同批上游
+# 同步；成人直播只进私人仓，公开仓零成人——govern_lives 另有硬过滤）。
+# 顺序即优先级：种子排在上游 lives 前面，探活死掉的自动出局。
 SEED_LIVES = [
+    {"name": "直播·Guovin", "type": 0, "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u", "ua": "okhttp/3.15"},
+    {"name": "直播·lhw828", "type": 0, "url": "https://raw.githubusercontent.com/lhw828/tvbox-sources/main/subscriptions/iptv_own.m3u", "ua": "okhttp/3.15"},
+    {"name": "直播·CCSH", "type": 0, "url": "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/live_lite.m3u", "ua": "okhttp/3.15"},
+    {"name": "直播·myIPTV", "type": 0, "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u", "ua": "okhttp/3.15"},
+    {"name": "直播·1080精选", "type": 0, "url": "https://raw.githubusercontent.com/XU-Boqing/iptv-dedup/main/live_lite_dedup.m3u", "ua": "okhttp/3.15"},
+    {"name": "直播·港澳台国际", "type": 0, "url": "https://raw.githubusercontent.com/YueChan/Live/main/GNTV.m3u", "ua": "okhttp/3.15"},
+    {"name": "直播·ANOKO", "type": 0, "url": "https://raw.githubusercontent.com/ANOKO1122/iptv-zb-zy/master/output/ipv4/result.m3u", "ua": "okhttp/3.15"},
+    {"name": "直播·iptv-org", "type": 0, "url": "https://iptv-org.github.io/iptv/countries/cn.m3u", "ua": "okhttp/3.15"},
     {"name": "直播·IPv6", "type": 0, "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u", "ua": "okhttp/3.15"},
     {"name": "直播·IPv4", "type": 0, "url": "https://live.zbds.top/tv/iptv4.txt", "ua": "okhttp/3.15"},
-    # 2026-12-30 全球对照新增：lhw828 直播全量（1291 频道/1962 线，实测可播 324 频道），govern 探活过滤
-    {"name": "直播·lhw828全量", "type": 0, "url": "https://cdn.jsdelivr.net/gh/lhw828/tvbox-sources@main/subscriptions/iptv_own.m3u", "ua": "okhttp/3.15"},
 ]
 SEED_FLAGS = ["youku", "qq", "iqiyi", "qiyi", "letv", "sohu", "tudou", "pptv", "mgtv", "wasu", "bilibili"]
 SEED_ADS = ["wan.51img1.com", "iqiyi.hbuioo.com", "vip.ffzyad.com", "lf1-cdn-tos.bytegoofy.com"]
@@ -616,6 +673,10 @@ def lives_drop_reason(url):
     ip = _literal_ip(host)
     if ip is not None and _ip_is_nonpublic(ip):
         return "loopback_private"
+    # 公开仓零成人直播：url 带成人标记的整条剔除（成人只进私人仓）
+    if any(k in u.lower() for k in ("adult", "xxx", "porn", "18+",
+                                     "adultiptv", "mycamtv")):
+        return "adult_public"
     if (host in _PLACEHOLDER_HOSTS
             or any(host == d or host.endswith("." + d)
                    for d in _PLACEHOLDER_HOSTS)
@@ -653,7 +714,7 @@ def _ascii_url(url):
 # At most this many filtered lives candidates are probed per run
 # (3x the output cap of 8); any beyond the window are kept unprobed
 # so probing cost stays bounded however large upstream lists grow.
-LIVES_PROBE_WINDOW = 24
+LIVES_PROBE_WINDOW = 36
 
 
 def _live_get_fallback(url, headers, timeout):
@@ -758,7 +819,7 @@ def govern_lives(candidates, probe_enabled=True):
     the overall product).
     """
     stats = {"input": len(candidates), "dropped_invalid_url": 0,
-             "dropped_loopback_private": 0, "dropped_placeholder": 0,
+             "dropped_loopback_private": 0, "dropped_placeholder": 0, "dropped_adult_public": 0,
              "dropped_probe_dead": 0, "probe_alive": 0,
              "probe_uncertain_kept": 0, "probe_skipped": 0, "output": 0,
              "stripped_epg_logo": 0}
@@ -1014,7 +1075,7 @@ def clean_parses(parses):
     """
     stats = {"input": len(parses), "skipped_non_dict": 0,
              "dropped_invalid_url": 0, "dropped_loopback_private": 0,
-             "dropped_placeholder": 0, "pseudo_whitelisted": 0,
+             "dropped_placeholder": 0, "dropped_adult_public": 0, "pseudo_whitelisted": 0,
              "type_already_int": 0, "type_converted": 0, "type_defaulted": 0,
              "playerType_already_int": 0, "playerType_converted": 0,
              "playerType_dropped_invalid": 0,
@@ -1205,7 +1266,8 @@ def honest_name(name):
 
 
 def build_evidence(run_date, sites, prev_sites, report, verdicts,
-                   parses_n, lives_n, renamed, categories=None):
+                   parses_n, lives_n, renamed, categories=None,
+                   adult_dropped=None):
     """实测证据（借 hebijunge probe/ 口径）：本轮站数带进出名单、
     CMS 探活判定分布、每来源计数、画质宣称降标名单。纯函数。"""
     cur = {s.get("key"): s.get("name") for s in sites}
@@ -1228,6 +1290,7 @@ def build_evidence(run_date, sites, prev_sites, report, verdicts,
         "categories_probe": categories,
         "zero_contrib_sources": sorted(
             k for k, v in report.items() if not v),
+        "adult_dropped": list(adult_dropped or []),
         "quality_note": "本管线只探存活不测画质；站名 4K/2160 宣称"
                         "未经实测，一律降标网盘（测不到真 2160p 不标 4K）",
     }
@@ -1252,6 +1315,9 @@ def build_evidence(run_date, sites, prev_sites, report, verdicts,
           "见本轮日志逐源计数）。" % (
               ev["zero_contrib_sources"] or "无"),
           "",
+          "成人守卫丢弃 %d 个（公开仓零成人）：%s" % (
+              len(ev["adult_dropped"]), ev["adult_dropped"] or "无"),
+          "",
           ev["quality_note"] + "。", ""]
     return "\n".join(md), ev
 
@@ -1267,6 +1333,9 @@ def clean_sites(cfg):
     out = []
     for s in raw:
         if not isinstance(s, dict):
+            continue
+        if adult_drop_reason(s):
+            ADULT_DROPPED.append(str(s.get("name") or s.get("key") or "?"))
             continue
         t = _to_int(s.get("type"))
         if t is None:
@@ -1818,6 +1887,20 @@ def run_categories_check():
     except Exception as e:
         print(f"[categories] cannot read {CATEGORIES} ({e}); skipping")
         return
+    # 成人守卫：分类版订阅名/地址命中成人标记整条剔除（公开零成人）
+    adult_entries = [e for e in entries if isinstance(e, dict)
+                     and adult_drop_reason(
+                         {"name": e.get("name"), "key": "",
+                          "api": e.get("url")})]
+    if adult_entries:
+        print(f"[categories] dropping {len(adult_entries)} adult "
+              f"subscription(s): "
+              f"{[e.get('name') for e in adult_entries]}")
+        entries = [e for e in entries if e not in adult_entries]
+        cats["urls"] = entries
+        with open(CATEGORIES, "w", encoding="utf-8") as f:
+            json.dump(cats, f, ensure_ascii=False, indent=2)
+            f.write("\n")
     entries, dup_names = _categories_dedupe(entries)
     if dup_names:
         print(f"[categories] dropping {len(dup_names)} duplicate "
@@ -2107,6 +2190,9 @@ def main():
         used_keys.add(key)
         ns = dict(s)
         ns["key"] = key
+        if is_no_search_api(ns.get("api")):
+            ns["searchable"] = 0
+            ns["quickSearch"] = 0
         if ns.get("name"):
             ns["name"] = honest_name(ns["name"])
         inherited = False
@@ -2128,8 +2214,14 @@ def main():
         if probe_key(a) in kept:
             # 去重登记必须等 add_site 真收下才做：先登记后收下的话，
             # 本站被 jar 治理丢弃时会把同址的合规备选一起挡死（见下）。
-            if add_site("seed", {"key": k, "name": n, "type": 1, "api": a,
-                                "searchable": 1, "quickSearch": 1, "filterable": 1}, ""):
+            seed_site = {"key": k, "name": n, "type": 1, "api": a,
+                         "searchable": 0 if is_no_search_api(a) else 1,
+                         "quickSearch": 0 if is_no_search_api(a) else 1,
+                         "filterable": 1}
+            if adult_drop_reason(seed_site):
+                ADULT_DROPPED.append(n)
+                continue
+            if add_site("seed", seed_site, ""):
                 seen_cms.add(probe_key(a))
     for tag, cfg, base in cfgs:
         spider = cfg.get("spider", "")
@@ -2313,7 +2405,7 @@ def main():
         lives_candidates,
         probe_enabled=os.environ.get("MERGE_SKIP_LIVES_PROBE", "") != "1")
     # Cap after filtering/probing so dead entries never eat quota.
-    lives = lives[:8]
+    lives = lives[:12]  # 2026-12-30扩收：多上游种子10条+上游补2条
     print(f"[lives] governed: {lstats['input']} in -> {len(lives)} out "
           f"(invalid {lstats['dropped_invalid_url']}, loopback/private "
           f"{lstats['dropped_loopback_private']}, placeholder "
@@ -2452,7 +2544,8 @@ def main():
         ev_md, ev = build_evidence(run_date, sites, prev_sites, report,
                                    verdicts, len(parses), len(lives),
                                    RENAMED_QUALITY_CLAIMS,
-                                   categories=_CATEGORIES_SUMMARY)
+                                   categories=_CATEGORIES_SUMMARY,
+                                   adult_dropped=ADULT_DROPPED)
         os.makedirs("probe", exist_ok=True)
         with open("probe/evidence-latest.md", "w", encoding="utf-8") as f:
             f.write(ev_md)

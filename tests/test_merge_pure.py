@@ -835,15 +835,17 @@ class TestGovernParsesNoProbe:
 # ---------------------------------------------------------------------------
 
 class TestSeedTableExternal20261202:
-    NEW_KEYS = ["xhzy", "sjzy", "fszy", "qhzy", "kkzy", "hyzy", "dytt",
-                "tyzy", "wlzy", "jczy", "xmy", "xlzy", "xh4k", "xzzy",
+    # 2026-12-30 死种子剔除后现行名单（四九/奇虎/可可/卧龙/金蝉/
+    # 小绵阳/熊掌已删，见 TestSeedTable20261230）
+    NEW_KEYS = ["xhzy", "fszy", "hyzy", "dytt",
+                "tyzy", "xlzy", "xh4k",
                 "ryzy", "zy360", "mxmv"]
 
     def test_seventeen_new_seeds_present(self):
         keys = [k for k, _n, _a in merge.SEED_SITES]
         for k in self.NEW_KEYS:
             assert k in keys
-        assert len(keys) == 15 + 17
+        assert len(keys) == 15 + 10 + 7  # 原15 + 外来现行10 + 12-30补强7
 
     def test_chulian_official_source_not_merged(self):
         # 用户拍板：初恋官源（官源类、播放待验）本轮不并。
@@ -1253,3 +1255,62 @@ class TestSsrfSameClassRecheck:
         assert merge._parse_attempt("https://a.com/parse")[0] == "dead"
         assert merge._live_attempt(
             "https://a.com/x.m3u", "", 4)[0] == "dead"
+
+
+# ---------------------------------------------------------------------------
+# 2026-12-30 全网 CMS 扫描补强 + 直播多上游 + 成人守卫 + 禁搜标记
+# ---------------------------------------------------------------------------
+
+class TestSeedTable20261230:
+    def test_strong_seeds_added_dead_removed(self):
+        keys = [k for k, _n, _a in merge.SEED_SITES]
+        for k in ("jjzy", "xgzy", "jlzy", "iqzy", "jyzy", "subo", "wjzy"):
+            assert k in keys
+        for k in ("sjzy", "qhzy", "kkzy", "xzzy", "xmy", "wlzy", "jczy"):
+            assert k not in keys
+
+    def test_tianya_uses_current_host(self):
+        seeds = {k: a for k, _n, a in merge.SEED_SITES}
+        assert seeds["tyzy"].startswith("https://tyyszyapi.com/")
+
+    def test_no_search_hosts(self):
+        assert merge.is_no_search_api("https://sdzyapi.com/api.php/provide/vod/")
+        assert merge.is_no_search_api("https://tyyszyapi.com/api.php/provide/vod/")
+        assert merge.is_no_search_api("https://api.wujinapi.net/api.php/provide/vod/")
+        assert merge.is_no_search_api("https://caiji.kuaichezy.org/api.php/provide/vod/")
+        assert not merge.is_no_search_api("https://api.guangsuapi.com/api.php/provide/vod/")
+        assert not merge.is_no_search_api("")
+
+
+class TestAdultGuard:
+    def test_adult_name_and_api_dropped(self):
+        assert merge.adult_drop_reason({"name": "成人专区", "api": "https://a.com/vod"})
+        assert merge.adult_drop_reason({"name": "黄色仓库", "api": "https://a.com/vod"})
+        assert merge.adult_drop_reason({"name": "某站", "api": "https://a.com/adult/vod"})
+        assert merge.adult_drop_reason(
+            {"name": "x", "api": "https://example.com/m3u/Adult.m3u"})
+
+    def test_normal_sites_kept(self):
+        # 普通 CMS 站名不含成人词不误杀（站内伦理分类不看站名判定）
+        assert merge.adult_drop_reason(
+            {"name": "光速资源", "key": "gszy",
+             "api": "https://api.guangsuapi.com/api.php/provide/vod/"}) is None
+        assert merge.adult_drop_reason({"name": "伦理剧场", "api": "https://a.com/vod"}) is None
+        for _k, n, a in merge.SEED_SITES:
+            assert merge.adult_drop_reason({"name": n, "key": _k, "api": a}) is None
+
+    def test_clean_sites_drops_adult_and_records(self):
+        merge.ADULT_DROPPED.clear()
+        out = merge.clean_sites({"sites": [
+            {"key": "a", "name": "成人站", "type": 1, "api": "https://a.com/vod"},
+            {"key": "b", "name": "正常站", "type": 1, "api": "https://b.com/vod"}]})
+        assert [s["key"] for s in out] == ["b"]
+        assert merge.ADULT_DROPPED == ["成人站"]
+
+    def test_seed_lives_zero_adult_and_expanded(self):
+        assert len(merge.SEED_LIVES) == 10
+        for e in merge.SEED_LIVES:
+            assert merge.lives_drop_reason(e["url"]) is None
+        assert merge.lives_drop_reason(
+            "https://example.com/m3u/Adult.m3u"
+        ) == "adult_public"

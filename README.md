@@ -350,7 +350,7 @@
 | `README.md` | 就是你正在看的这份说明 |
 | `LICENSE` | 开源许可证（MIT），说明这份东西可以怎么用 |
 
-![Actions 工作流列表](https://gcore.jsdelivr.net/gh/YiMing918/ym-tvbox@main/docs/ym-tvbox-actions.png)
+![Actions 工作流列表](https://cdn.jsdelivr.net/gh/YiMing918/ym-tvbox@main/docs/ym-tvbox-actions.png)
 *仓库 Actions 页：左侧是工作流名单，右侧是历次运行记录；Fork 后先在这里把 update 工作流启用，之后每天 05:30 自动跑，绿勾即成功。*
 
 ## 收录内容

@@ -3,6 +3,54 @@
  "wallpaper": "https://t.mwm.moe/pc/",
  "lives": [
   {
+   "name": "\u76f4\u64ad\u00b7Guovin",
+   "type": 0,
+   "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u",
+   "ua": "okhttp/3.15"
+  },
+  {
+   "name": "\u76f4\u64ad\u00b7lhw828",
+   "type": 0,
+   "url": "https://cdn.jsdelivr.net/gh/lhw828/tvbox-sources@main/subscriptions/iptv_own.m3u",
+   "ua": "okhttp/3.15"
+  },
+  {
+   "name": "\u76f4\u64ad\u00b7CCSH",
+   "type": 0,
+   "url": "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/live_lite.m3u",
+   "ua": "okhttp/3.15"
+  },
+  {
+   "name": "\u76f4\u64ad\u00b7myIPTV",
+   "type": 0,
+   "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
+   "ua": "okhttp/3.15"
+  },
+  {
+   "name": "\u76f4\u64ad\u00b71080\u7cbe\u9009",
+   "type": 0,
+   "url": "https://raw.githubusercontent.com/XU-Boqing/iptv-dedup/main/live_lite_dedup.m3u",
+   "ua": "okhttp/3.15"
+  },
+  {
+   "name": "\u76f4\u64ad\u00b7\u6e2f\u6fb3\u53f0\u56fd\u9645",
+   "type": 0,
+   "url": "https://raw.githubusercontent.com/YueChan/Live/main/GNTV.m3u",
+   "ua": "okhttp/3.15"
+  },
+  {
+   "name": "\u76f4\u64ad\u00b7ANOKO",
+   "type": 0,
+   "url": "https://raw.githubusercontent.com/ANOKO1122/iptv-zb-zy/master/output/ipv4/result.m3u",
+   "ua": "okhttp/3.15"
+  },
+  {
+   "name": "\u76f4\u64ad\u00b7iptv-org",
+   "type": 0,
+   "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+   "ua": "okhttp/3.15"
+  },
+  {
    "name": "\u76f4\u64ad\u00b7IPv6",
    "type": 0,
    "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u",
@@ -29,35 +77,6 @@
    "playerType": 2,
    "url": "http://193.123.86.190:14888/TV/iptv.php",
    "ua": "bingcha/1.1 (mianfeifenxiang) "
-  },
-  {
-   "name": "SAO0",
-   "type": 0,
-   "url": "https://raw.liucn.cc/box/libs/tv/tvlive.txt",
-   "playerType": 1,
-   "ua": "okhttp/3.15",
-   "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
-   "logo": "https://epg.112114.xyz/logo/{name}.png"
-  },
-  {
-   "name": "Kimentanm",
-   "type": 0,
-   "url": "https://qist.wyfc.qzz.io/xiaosa/json/iptv.m3u",
-   "playerType": 2
-  },
-  {
-   "name": "Supprise",
-   "type": 0,
-   "url": "http://gh-proxy.org/raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt",
-   "playerType": 2
-  },
-  {
-   "name": "\u864e\u7259\u4e00\u8d77\u770b",
-   "type": 0,
-   "url": "https://sub.ottiptv.cc/huyayqk.m3u",
-   "playerType": 2,
-   "timeout": 10,
-   "ua": "okHttp/Mod-1.5.0.0"
   }
  ],
  "sites": [
@@ -102,8 +121,8 @@
    "name": "\u95ea\u7535\u8d44\u6e90",
    "type": 1,
    "api": "https://sdzyapi.com/api.php/provide/vod/",
-   "searchable": 1,
-   "quickSearch": 1,
+   "searchable": 0,
+   "quickSearch": 0,
    "filterable": 1
   },
   {
@@ -227,18 +246,9 @@
    "key": "seed_tyzy",
    "name": "\u5929\u6daf",
    "type": 1,
-   "api": "http://tyyszy.com/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "seed_wlzy",
-   "name": "\u5367\u9f99\u8d44\u6e90",
-   "type": 1,
-   "api": "https://wolongzyw.com/api.php/provide/vod/?ac=list",
-   "searchable": 1,
-   "quickSearch": 1,
+   "api": "https://tyyszyapi.com/api.php/provide/vod/",
+   "searchable": 0,
+   "quickSearch": 0,
    "filterable": 1
   },
   {
@@ -275,6 +285,69 @@
    "api": "https://mv.wogg.link/mv/vod",
    "searchable": 1,
    "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_jjzy",
+   "name": "\u5409\u5409\u8d44\u6e90",
+   "type": 1,
+   "api": "https://caiji.jjzyapi.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_xgzy",
+   "name": "\u897f\u74dc\u8d44\u6e90",
+   "type": 1,
+   "api": "https://caiji.xgzyapi.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_jlzy",
+   "name": "\u5de8\u91cf\u8d44\u6e90",
+   "type": 1,
+   "api": "https://api.juliang.live/api/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_iqzy",
+   "name": "\u7231\u5947\u827a\u8d44\u6e90",
+   "type": 1,
+   "api": "https://iqiyizyapi.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_jyzy",
+   "name": "\u91d1\u9e70\u8d44\u6e90",
+   "type": 1,
+   "api": "https://jyzyapi.com/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_subo",
+   "name": "\u901f\u64ad\u8d44\u6e90",
+   "type": 1,
+   "api": "https://subocj.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_wjzy",
+   "name": "\u65e0\u5c3d\u8d44\u6e90",
+   "type": 1,
+   "api": "https://api.wujinapi.net/api.php/provide/vod/",
+   "searchable": 0,
+   "quickSearch": 0,
    "filterable": 1
   },
   {
@@ -2579,65 +2652,6 @@
    "type": 3,
    "\u7c7b\u578b": "\u77ed\u5267",
    "api": "csp_ManJuAiXiFanGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
-  },
-  {
-   "key": "wex_ManJuAiHeMa",
-   "name": "\ud83c\udf49\u6f2b\u77ed\u2503\u5c0f\u9a6c\ud83c\udf49",
-   "type": 3,
-   "\u7c7b\u578b": "\u77ed\u5267",
-   "api": "csp_ManJuAiHeMaGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
-  },
-  {
-   "key": "wex_DuanJuAiHaoKan",
-   "name": "\ud83c\udf49\u77ed\u5267\u2503\u597d\u770b\ud83c\udf49",
-   "type": 3,
-   "\u7c7b\u578b": "\u77ed\u5267",
-   "api": "csp_DuanJuAiHaoKanGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
-  },
-  {
-   "key": "wex_DuanJuAiQiMiao",
-   "name": "\ud83c\udf49\u77ed\u5267\u2503\u5c0f\u732b\ud83c\udf49",
-   "type": 3,
-   "\u7c7b\u578b": "\u77ed\u5267",
-   "api": "csp_DuanJuAiQiMiaoGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
-  },
-  {
-   "key": "wex_DuanJuAiXingYa",
-   "name": "\ud83c\udf49\u77ed\u5267\u2503\u661f\u661f\ud83c\udf49",
-   "type": 3,
-   "\u7c7b\u578b": "\u77ed\u5267",
-   "api": "csp_DuanJuAiXingYaGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
-  },
-  {
-   "key": "wex_DuanJuAiWeiGuan",
-   "name": "\ud83c\udf49\u77ed\u5267\u2503\u5c0f\u8587\ud83c\udf49",
-   "type": 3,
-   "\u7c7b\u578b": "\u77ed\u5267",
-   "api": "csp_DuanJuAiWeiGuanGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
-  },
-  {
-   "key": "wex_AnimeAiGongHeGuo",
-   "name": "\ud83e\udd21\u5171\u548c\u2503\u52a8\u6f2b\ud83e\udd21",
-   "type": 3,
-   "api": "csp_AnimeAiGongHeGuoGuard",
    "searchable": 1,
    "changeable": 0,
    "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"

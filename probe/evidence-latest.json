@@ -3,7 +3,7 @@
  "counts": {
   "sites": 219,
   "parses": 22,
-  "lives": 8,
+  "lives": 12,
   "prev_sites": 219
  },
  "per_source": {
@@ -12,20 +12,36 @@
   "my": 100,
   "og": 0,
   "org": 0,
-  "seed": 24,
-  "wex": 53
+  "seed": 30,
+  "wex": 47
  },
  "cms_probe": {
-  "probed": 33,
+  "probed": 34,
   "verdicts": {
-   "alive": 20,
-   "uncertain": 5,
-   "dead": 8
+   "alive": 27,
+   "uncertain": 4,
+   "dead": 3
   }
  },
  "in_out": {
-  "in": [],
-  "out": []
+  "in": [
+   "吉吉资源",
+   "西瓜资源",
+   "巨量资源",
+   "爱奇艺资源",
+   "金鹰资源",
+   "速播资源",
+   "无尽资源"
+  ],
+  "out": [
+   "卧龙资源",
+   "🍉漫短┃小马🍉",
+   "🍉短剧┃好看🍉",
+   "🍉短剧┃小猫🍉",
+   "🍉短剧┃星星🍉",
+   "🍉短剧┃小薇🍉",
+   "🤡共和┃动漫🤡"
+  ]
  },
  "quality_claims_renamed": [
   {
@@ -382,9 +398,9 @@
   }
  ],
  "categories_probe": {
-  "probed": 116,
+  "probed": 117,
   "alive": 114,
-  "uncertain": 2,
+  "uncertain": 3,
   "dead_confirmed": 0,
   "removed": []
  },
@@ -393,5 +409,6 @@
   "og",
   "org"
  ],
+ "adult_dropped": [],
  "quality_note": "本管线只探存活不测画质；站名 4K/2160 宣称未经实测，一律降标网盘（测不到真 2160p 不标 4K）"
 }

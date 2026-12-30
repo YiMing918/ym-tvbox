@@ -385,6 +385,8 @@ SEED_SITES = [
 SEED_LIVES = [
     {"name": "直播·IPv6", "type": 0, "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u", "ua": "okhttp/3.15"},
     {"name": "直播·IPv4", "type": 0, "url": "https://live.zbds.top/tv/iptv4.txt", "ua": "okhttp/3.15"},
+    # 2026-12-30 全球对照新增：lhw828 直播全量（1291 频道/1962 线，实测可播 324 频道），govern 探活过滤
+    {"name": "直播·lhw828全量", "type": 0, "url": "https://cdn.jsdelivr.net/gh/lhw828/tvbox-sources@main/subscriptions/iptv_own.m3u", "ua": "okhttp/3.15"},
 ]
 SEED_FLAGS = ["youku", "qq", "iqiyi", "qiyi", "letv", "sohu", "tudou", "pptv", "mgtv", "wasu", "bilibili"]
 SEED_ADS = ["wan.51img1.com", "iqiyi.hbuioo.com", "vip.ffzyad.com", "lf1-cdn-tos.bytegoofy.com"]

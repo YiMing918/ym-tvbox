@@ -1644,6 +1644,32 @@ def _iri_to_uri(url):
     return urlunsplit((p.scheme, netloc, path, query, ""))
 
 
+def _categories_dedupe(entries):
+    """Drop later entries whose URL normalises to an earlier one.
+
+    The same subscription can be listed twice under spellings that
+    look different as raw strings — a Chinese host and its punycode
+    form (宝盒接口.top vs xn--6orr3pi6g9uu.top, found listed twice
+    in the 2026-12-30 audit), or a bare host with/without the root
+    slash. _iri_to_uri canonicalises both, so identity is judged on
+    that form; the first listing wins. Returns (kept, dropped_names).
+    Pure (no network) so tests can pin the behaviour."""
+    seen, kept, dropped = set(), [], []
+    for e in entries:
+        url = e.get("url") if isinstance(e, dict) else None
+        if isinstance(url, str) and url.startswith("http"):
+            key = _iri_to_uri(url)
+            parts = urlsplit(key)
+            if parts.path in ("", "/") and not parts.query:
+                key = key.rstrip("/")
+            if key in seen:
+                dropped.append(str(e.get("name") or url))
+                continue
+            seen.add(key)
+        kept.append(e)
+    return kept, dropped
+
+
 def _cat_body_verdict(body):
     """Classify a 200 response body for a subscription URL.
     Pure (no network) so tests can pin the behaviour."""
@@ -1790,6 +1816,14 @@ def run_categories_check():
     except Exception as e:
         print(f"[categories] cannot read {CATEGORIES} ({e}); skipping")
         return
+    entries, dup_names = _categories_dedupe(entries)
+    if dup_names:
+        print(f"[categories] dropping {len(dup_names)} duplicate "
+              f"subscription(s): {'、'.join(dup_names)}")
+        cats["urls"] = entries
+        with open(CATEGORIES, "w", encoding="utf-8") as f:
+            json.dump(cats, f, ensure_ascii=False, indent=2)
+            f.write("\n")
     urls = [e.get("url") for e in entries if isinstance(e, dict)]
     urls = [u for u in urls if isinstance(u, str) and u.startswith("http")]
     state = {}
@@ -1854,7 +1888,7 @@ def run_categories_check():
             f.write("\n")
     if _CATEGORIES_SUMMARY is not None:
         _CATEGORIES_SUMMARY["removed"] = removed_names
-    changed = bool(removed) or new_fails != state
+    changed = bool(removed) or bool(dup_names) or new_fails != state
     if changed:
         health = {"version": 1,
                   "updated": time.strftime("%Y-%m-%dT%H:%M:%SZ",

@@ -958,6 +958,36 @@ class TestIriToUri:
         assert u == "http://a.com:8080/p?ac=list"
 
 
+class TestCategoriesDedupe:
+    def test_chinese_host_and_punycode_are_one_subscription(self):
+        entries = [
+            {"name": "宝盒", "url": "http://宝盒接口.top"},
+            {"name": "宝盒接口（lhw828 收录）",
+             "url": "http://xn--6orr3pi6g9uu.top"},
+            {"name": "宝盒备用",
+             "url": "https://cdn.jsdelivr.net/gh/guot55/yg@main/pg/bh.json"},
+        ]
+        kept, dropped = merge._categories_dedupe(entries)
+        assert [e["name"] for e in kept] == ["宝盒", "宝盒备用"]
+        assert dropped == ["宝盒接口（lhw828 收录）"]
+
+    def test_root_slash_and_bare_host_dedupe(self):
+        entries = [{"name": "a", "url": "https://a.com"},
+                   {"name": "b", "url": "https://a.com/"}]
+        kept, dropped = merge._categories_dedupe(entries)
+        assert [e["name"] for e in kept] == ["a"]
+        assert dropped == ["b"]
+
+    def test_distinct_paths_and_non_http_entries_kept(self):
+        entries = [{"name": "a", "url": "https://a.com/x.json"},
+                   {"name": "b", "url": "https://a.com/y.json"},
+                   {"name": "c", "url": "not-a-url"},
+                   {"name": "d"}]
+        kept, dropped = merge._categories_dedupe(entries)
+        assert kept == entries
+        assert dropped == []
+
+
 class TestCatBodyVerdictJsonc:
     def test_comment_header_config_is_alive(self):
         body = ('// box.json\n// 说明：自动生成\n'

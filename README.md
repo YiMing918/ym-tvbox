@@ -188,7 +188,7 @@
    - 是刚刚 = 你这条生产线通了。
 6. **拿你自己的配置地址**（二选一，把 `你的用户名` 换成你的 GitHub 用户名）：
    - **raw 直达**（更新最及时）：`https://raw.githubusercontent.com/你的用户名/ym-tvbox/main/peter_tvbox_pro.json`
-   - **jsDelivr 镜像**（国内拉取更快更稳，但镜像有缓存，刚更新完可能晚几小时才刷新）：`https://gcore.jsdelivr.net/gh/你的用户名/ym-tvbox@main/peter_tvbox_pro.json`
+   - **jsDelivr 镜像**（国内拉取更快更稳，但镜像有缓存，刚更新完可能晚几小时才刷新；只用 cdn 永久链接，不要用 gcore/testingcf 镜像，缓存清不掉容易拉到旧版）：`https://cdn.jsdelivr.net/gh/你的用户名/ym-tvbox@main/peter_tvbox_pro.json`
 7. **填进影视仓**：照「使用方式一」的第 2 步起做一遍，只是把地址换成第 6 步你自己的那条。
    - 做到这里你应该看到：首页刷出站点名单——完成。此后每天北京时间 05:30 自动更新，你什么都不用管。
 

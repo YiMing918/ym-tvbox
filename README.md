@@ -93,7 +93,7 @@
 | 裤佬线路 | 裤佬（Jsnzkpg） | https://github.com/Jsnzkpg/Jsnzkpg |
 | 哈吉米 | 哈吉米（无公开仓库，kstore 分发，维护存疑） | https://17264.kstore.space/哈基米.png |
 | clun、clun张佬、clunPG | clun（运营者雨呢；2026-12-02 核查：pg.jar 构建于 2026-11-30、pro.jar 构建于 2026-11-03，在维护） | https://clun.top |
-| 宝盒 | 宝盒（jar 仓库在 Gitee，2026-11-16 刚更新，现行配置用的就是那版 jar） | 发布地址 http://宝盒接口.top ；jar 仓 https://gitee.com/KYSY1/dyy |
+| 宝盒 | 宝盒（jar 仓库在 Gitee，现行配置用的就是那版 jar；2026-12-30 实测发布地址可拉到 70 站配置、jar 可下载，分类版里与它同地址的 punycode 重复条已删，只留这一条，另有宝盒备用一条） | 发布地址 http://宝盒接口.top ；jar 仓 https://gitee.com/KYSY1/dyy |
 | 时光 svip | 时光（维护存疑） | https://jiekou.netlify.app/svip.json |
 
 ### 总和版的料源出处

@@ -2035,7 +2035,11 @@ def run_categories_check():
             f.write("\n")
     if _CATEGORIES_SUMMARY is not None:
         _CATEGORIES_SUMMARY["removed"] = removed_names
-    changed = bool(removed) or bool(dup_names) or new_fails != state
+    # adult_entries 也算 changed：成人守卫删条目已改写分类文件，
+    # 不计入则文件留未暂存改动，后续 pull --rebase 全被堵死
+    # （2027-01-01 晚 Commit 步连败根因），且删条目永远落不了仓
+    changed = (bool(removed) or bool(dup_names)
+               or bool(adult_entries) or new_fails != state)
     if changed:
         health = {"version": 1,
                   "updated": time.strftime("%Y-%m-%dT%H:%M:%SZ",

@@ -224,7 +224,7 @@ def _dns_is_dead(reason):
 UA = {"User-Agent": "okhttp/3.15"}
 OUTPUT = "peter_tvbox_pro.json"
 ALL_OUTPUT = "tvbox-all.json"
-CAP = 220
+CAP = 300  # 2027-01-01 全网深挖后 220→300（同类精简版 300 站稳妥线内）；超限按质量序削，见 trim_to_cap
 MIN_SITES = 120
 
 
@@ -333,10 +333,67 @@ SOURCES = [
     ("fm",  [LC + quote("feimao.json")]),
     ("my",  [idn("https://我不是.摸鱼儿.top")]),  # 2026-11-24：http 改 https，内容逐字节相同（34922 字节，104 站）
     ("wex", [LC + quote("wangerxiao.json"), idn("http://tvbox.王二小放牛娃.top")]),  # 2026-11-24：https 镜像放前面（95 站与原站完全相同），http 只当后备（该域名不支持 https）
+    # 2027-01-01：饭太硬整仓是总和版真空白（49 站与成品 0 重叠，
+    # 成人站 0 当日实测），以 58285474 解包镜像为主、qist 原址为备
+    # （饭太硬直连是加密壳，服务器解不了）；优先级排在 k4/org 前，
+    # 同站冲突时饭太硬版胜出。og（欧歌）同日删除：12 站全是公告/
+    # 配置中心/推送/市场，影视站 0 个，留着只占 CAP 位置。
+    ("fty", ["https://raw.githubusercontent.com/58285474/tvbox/main/output/fantaiying.json",
+             "https://qist.wyfc.qzz.io/fty.json"]),
     ("k4",  [LC + "4k.json"]),
-    ("og",  [LC + quote("ouge.json")]),
     ("org", ["https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json"]),
 ]
+
+# 质量序 trim（2027-01-01，CAP 220→300 同步）：旧法按来源尾部
+# 任意削（org→og→k4 整段削空），扩容后会把 org/k4 里的真影视站
+# 和公告站一刀切。改按单站质量分削：非影视类（听书/儿歌/公告/
+# 推送/壁纸等）最先削，CMS 采集站与种子/主力品牌站最后削；
+# 同分时靠后的先削（靠前 = 高优先级来源先到）。纯函数可测。
+NON_FILM_KEYS = ("听书", "儿歌", "戏曲", "相声", "公告", "推送",
+                 "壁纸", "文件浏览", "配置中心", "网盘市场", "急救",
+                 "QQ频道", "使用说明", "教程")
+_SOURCE_RANK = {"seed": 60, "fm": 50, "my": 48, "wex": 46,
+                "fty": 44, "k4": 30, "org": 20}
+
+
+def site_quality(tag, site):
+    """Trim 质量分（越高越保留）。纯函数。"""
+    score = _SOURCE_RANK.get(tag, 10)
+    t = site.get("type", 0) if isinstance(site, dict) else 0
+    api = str(site.get("api", "")) if isinstance(site, dict) else ""
+    if t in (0, 1):
+        score += 30  # CMS 采集站：探活过、分类/搜索齐全
+    elif api.startswith("csp_"):
+        score += 15  # jar 爬虫站
+    else:
+        score += 10  # JS/py 规则站
+    if isinstance(site, dict) and site.get("searchable"):
+        score += 5
+    name = str(site.get("name", "")) if isinstance(site, dict) else ""
+    if any(k in name for k in NON_FILM_KEYS):
+        score -= 100  # 非影视站：超限时最先削
+    return score
+
+
+def trim_to_cap(out_sites, report, cap=None):
+    """超 CAP 时按质量序削到 cap，返回 (kept, dropped)。
+    dropped 为 [(tag, name)]，report 同步扣减。纯函数。"""
+    cap = CAP if cap is None else cap
+    if len(out_sites) <= cap:
+        return out_sites, []
+    # 削的顺序：质量分升序，同分靠后先削
+    order = sorted(range(len(out_sites)),
+                   key=lambda i: (site_quality(*out_sites[i]), -i))
+    drop_idx = set(order[:len(out_sites) - cap])
+    kept, dropped = [], []
+    for i, (tag, site) in enumerate(out_sites):
+        if i in drop_idx:
+            dropped.append((tag, str(site.get("name", ""))))
+            if tag in report:
+                report[tag] -= 1
+        else:
+            kept.append((tag, site))
+    return kept, dropped
 
 # Peter's own live-verified CMS seed list (always probed, kept first when alive)
 SEED_SITES = [
@@ -2282,19 +2339,13 @@ def main():
               f"loopback/private/placeholder api or jar (all types)")
 
     if len(out_sites) > CAP:
-        for trim_tag in ["org", "og", "k4"]:
-            while len(out_sites) > CAP and any(tg == trim_tag for tg, _ in out_sites):
-                idx = max(i for i, (tg, _) in enumerate(out_sites) if tg == trim_tag)
-                tg, _ = out_sites.pop(idx)
-                report[tg] -= 1
-            if len(out_sites) <= CAP:
-                break
-
-    if len(out_sites) > CAP:
-        # 兜底硬顶：低优先级来源削空仍超限时从尾部截断，保证 CAP 是真上限
-        for tg, _ in out_sites[CAP:]:
-            report[tg] -= 1
-        out_sites = out_sites[:CAP]
+        # 质量序削（非影视先削、CMS/主力品牌后削），CAP 是真上限
+        out_sites, _trimmed = trim_to_cap(out_sites, report)
+        _by_tag = {}
+        for _tg, _nm in _trimmed:
+            _by_tag[_tg] = _by_tag.get(_tg, 0) + 1
+        print(f"[trim] quality-order trim dropped {len(_trimmed)} "
+              f"site(s) to CAP={CAP}: {_by_tag}")
 
     # Dependency governance: a site whose jar / engine / rule file is
     # confirmed dead ships as a broken entry — drop it instead (the

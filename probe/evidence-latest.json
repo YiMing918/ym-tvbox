@@ -24,12 +24,8 @@
   }
  },
  "in_out": {
-  "in": [
-   "DD资源"
-  ],
-  "out": [
-   "📚少儿┃教育"
-  ]
+  "in": [],
+  "out": []
  },
  "quality_claims_renamed": [
   {
@@ -390,9 +386,9 @@
   }
  ],
  "categories_probe": {
-  "probed": 118,
+  "probed": 121,
   "alive": 116,
-  "uncertain": 2,
+  "uncertain": 5,
   "dead_confirmed": 0,
   "removed": []
  },

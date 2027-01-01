@@ -1,5 +1,10 @@
 {
-  "fails": {},
-  "updated": "2026-12-27T00:59:01Z",
+  "fails": {
+    "https://www.252035.xyz/p/jsm.json": 1,
+    "https://www.252035.xyz/z/FongMi.json": 1,
+    "https://www.iyouhun.com/tv/pg": 1,
+    "https://www.iyouhun.com/tv/zx": 1
+  },
+  "updated": "2027-01-01T01:59:31Z",
   "version": 1
 }

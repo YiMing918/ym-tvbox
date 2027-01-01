@@ -886,7 +886,7 @@ class TestSeedTableExternal20261202:
         keys = [k for k, _n, _a in merge.SEED_SITES]
         for k in self.NEW_KEYS:
             assert k in keys
-        assert len(keys) == 15 + 10 + 7  # 原15 + 外来现行10 + 12-30补强7
+        assert len(keys) == 15 + 10 + 7 + 1  # 原15 + 外来现行10 + 12-30补强7 + 2027-01-01 DD资源1
 
     def test_chulian_official_source_not_merged(self):
         # 用户拍板：初恋官源（官源类、播放待验）本轮不并。
@@ -1309,6 +1309,10 @@ class TestSeedTable20261230:
             assert k in keys
         for k in ("sjzy", "qhzy", "kkzy", "xzzy", "xmy", "wlzy", "jczy"):
             assert k not in keys
+
+    def test_dd_seed_added_20270101(self):
+        seeds = {k: a for k, _n, a in merge.SEED_SITES}
+        assert seeds["ddzy"] == "https://dd.jzcbed.xyz/api.php/provide/vod/"
 
     def test_tianya_uses_current_host(self):
         seeds = {k: a for k, _n, a in merge.SEED_SITES}

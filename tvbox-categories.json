@@ -471,6 +471,18 @@
     {
       "name": "影视·单仓｜影视仓单线（37 站，2027-01-01 深挖收录）",
       "url": "http://xn--5mqx81b535a.com/"
+    },
+    {
+      "name": "影视·单仓｜vox（82 站，apaodh 正规备份收录，成人站 0）",
+      "url": "https://raw.githubusercontent.com/apaodh/apaodh/refs/heads/main/backups/vox.json"
+    },
+    {
+      "name": "影视·单仓｜小虎斑新版（165 站，apaodh 正规备份收录，成人站 0；旧 88 站版保留）",
+      "url": "https://raw.githubusercontent.com/apaodh/apaodh/refs/heads/main/backups/xhb.json"
+    },
+    {
+      "name": "影视·单仓｜大佬/裤佬解包（30 站，apaodh 正规备份收录，成人站 0；原加密壳条目保留）",
+      "url": "https://raw.githubusercontent.com/apaodh/apaodh/refs/heads/main/backups/Jsnzkpg.json"
     }
   ]
 }

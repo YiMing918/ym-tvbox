@@ -2147,6 +2147,44 @@ def _all_self_commit():
               f"continuing without it", file=sys.stderr)
 
 
+def sync_readme_lists(text, sites, parses, lives):
+    """Regenerate README 收录内容 counts + name lists from the
+    shipped product (2027-01-01 audit: heading said 爬虫 268 but
+    the expanded list still held 196 stale names incl. sites
+    already dropped). Pure text->text; sections whose pattern is
+    absent are left untouched, so a README restructure degrades
+    to no-op instead of corrupting the file."""
+    if not isinstance(text, str) or not sites:
+        return text
+    cms = [str(s.get("name", "")) for s in sites
+           if isinstance(s, dict) and s.get("type") == 1]
+    spi = [str(s.get("name", "")) for s in sites
+           if isinstance(s, dict) and s.get("type") == 3]
+    par = [str(p.get("name", "")) for p in parses
+           if isinstance(p, dict)]
+    liv = [str(l.get("name", "")) for l in lives
+           if isinstance(l, dict)]
+    out = text
+    out = re.sub(r"共 \*\*\d+ 个站点\*\*、\*\*\d+ 条解析线路\*\*、"
+                 r"\*\*\d+ 个直播源\*\*",
+                 f"共 **{len(sites)} 个站点**、**{len(par)} 条解析线路**、"
+                 f"**{len(liv)} 个直播源**", out, count=1)
+    out = re.sub(r"(### 采集站（)\d+( 个[^\n]*\n\n)[^\n]*",
+                 lambda m: m.group(1) + str(len(cms)) + m.group(2)
+                 + "、".join(cms), out, count=1)
+    out = re.sub(r"(### 爬虫站点（)\d+( 个）\n\n<details>\n"
+                 r"<summary>[^\n]*</summary>\n\n)[^\n]*",
+                 lambda m: m.group(1) + str(len(spi)) + m.group(2)
+                 + "、".join(spi), out, count=1)
+    out = re.sub(r"(### 解析线路（)\d+( 条）\n\n)[^\n]*",
+                 lambda m: m.group(1) + str(len(par)) + m.group(2)
+                 + "、".join(par), out, count=1)
+    out = re.sub(r"(### 直播源（)\d+( 个）\n\n)[^\n]*",
+                 lambda m: m.group(1) + str(len(liv)) + m.group(2)
+                 + "、".join(liv), out, count=1)
+    return out
+
+
 def main():
     # Categories liveness runs first and is fully insulated: it
     # must execute even on days the merge itself aborts, and it
@@ -2607,6 +2645,19 @@ def main():
               f"renamed {len(RENAMED_QUALITY_CLAIMS)})")
     except Exception as e:
         print(f"[evidence] WARNING: evidence write failed ({e})",
+              file=sys.stderr)
+    # README 收录名单随成品同步（update.yml 提交步带上 README.md）；
+    # 失败只告警不拦成品，名单下一轮自动追平。
+    try:
+        with open("README.md", encoding="utf-8") as f:
+            _readme = f.read()
+        _synced = sync_readme_lists(_readme, sites, parses, lives)
+        if _synced != _readme:
+            with open("README.md", "w", encoding="utf-8") as f:
+                f.write(_synced)
+            print("[readme] 收录名单已按本轮成品同步")
+    except Exception as e:
+        print(f"[readme] WARNING: README sync failed ({e})",
               file=sys.stderr)
     if TLS_FAILED_HOSTS:
         print(f"[tls] {len(TLS_FAILED_HOSTS)} host(s) failed TLS "

@@ -111,7 +111,7 @@ jobs:
             gh issue close "$n" --comment "✅ TVBox 自动更新本轮已跑成功，自愈完成，自动关闭本单。成功运行记录：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || echo "::warning::关闭失败 issue #$n 未成功，下轮成功时再试"
             echo "已自动关闭失败 issue #$n"
           done
-          [ -z "$nums" ] && echo "无 open 失败 issue，无需关闭。"
+          if [ -z "$nums" ]; then echo "无 open 失败 issue，无需关闭。"; fi
 
       - name: 失败留痕（开 issue，不覆盖好配置）
         if: failure()

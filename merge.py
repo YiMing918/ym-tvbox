@@ -1366,10 +1366,12 @@ def build_evidence(run_date, sites, prev_sites, report, verdicts,
           "画质宣称降标 %d 个（4K/2160 未实测→网盘）：%s" % (
               len(renamed), [a for a, _ in renamed] or "无"), "",
           "分类版探活：%s。" % (
-              ("探 %d 条，活 %d，不确定 %d，确认死 %d，移除 %s" % (
+              ("探 %d 条，活 %d，不确定 %d（%s），确认死 %d（%s），移除 %s" % (
                   categories["probed"], categories["alive"],
                   categories["uncertain"],
+                  categories.get("uncertain_names") or "无",
                   categories["dead_confirmed"],
+                  categories.get("dead_names") or "无",
                   categories["removed"] or "无"))
               if categories else "本轮未探（跳过或失败，见日志）"),
           "",
@@ -2009,6 +2011,8 @@ def run_categories_check():
           f"/ {len(urls)} probed")
     removed_names = []
     global _CATEGORIES_SUMMARY
+    _name_of = {e.get("url"): str(e.get("name") or e.get("url"))
+                for e in entries if isinstance(e, dict)}
     _CATEGORIES_SUMMARY = {
         "probed": len(urls),
         "alive": sum(1 for v in verdicts.values() if v == "alive"),
@@ -2016,6 +2020,11 @@ def run_categories_check():
                          if v == "uncertain"),
         "dead_confirmed": sum(1 for v in verdicts.values()
                               if v == "dead"),
+        # 明细名单（2027-01-02 补：只有汇总数查不出是哪几条不确定）
+        "uncertain_names": [_name_of.get(u, u) for u in urls
+                            if verdicts.get(u) == "uncertain"],
+        "dead_names": [_name_of.get(u, u) for u in urls
+                       if verdicts.get(u) == "dead"],
         "removed": [],
     }
     if removed:

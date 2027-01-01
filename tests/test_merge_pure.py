@@ -1355,3 +1355,38 @@ class TestAdultGuard:
         assert merge.lives_drop_reason(
             "https://example.com/m3u/Adult.m3u"
         ) == "adult_public"
+
+
+class TestSyncReadmeLists:
+    """README 收录名单随成品同步（2027-01-01 审计：标题 268、
+    展开名单只剩 196 个旧名）。"""
+
+    SAMPLE = (
+        "共 **1 个站点**、**1 条解析线路**、**1 个直播源**\n\n"
+        "### 采集站（1 个，完整名单随管线每日同步）\n\n旧采集\n\n"
+        "### 爬虫站点（1 个）\n\n<details>\n"
+        "<summary>展开完整名单（影视）</summary>\n\n旧爬虫\n\n</details>\n\n"
+        "### 解析线路（1 条）\n\n旧解析\n\n"
+        "### 直播源（1 个）\n\n旧直播\n")
+
+    def test_regenerates_counts_and_lists(self):
+        out = merge.sync_readme_lists(
+            self.SAMPLE,
+            [{"name": "采集甲", "type": 1},
+             {"name": "爬虫乙", "type": 3},
+             {"name": "爬虫丙", "type": 3}],
+            [{"name": "解析甲"}, {"name": "解析乙"}],
+            [{"name": "直播甲"}])
+        assert "共 **3 个站点**、**2 条解析线路**、**1 个直播源**" in out
+        assert "### 采集站（1 个" in out and "采集甲" in out
+        assert "### 爬虫站点（2 个）" in out
+        assert "爬虫乙、爬虫丙" in out
+        assert "旧爬虫" not in out and "旧采集" not in out
+        assert "解析甲、解析乙" in out and "直播甲" in out
+
+    def test_idempotent_and_missing_section_noop(self):
+        sites = [{"name": "采集甲", "type": 1}]
+        once = merge.sync_readme_lists(self.SAMPLE, sites, [], [])
+        assert merge.sync_readme_lists(once, sites, [], []) == once
+        assert merge.sync_readme_lists("无关文本", sites, [], []) == "无关文本"
+        assert merge.sync_readme_lists(self.SAMPLE, [], [], []) == self.SAMPLE

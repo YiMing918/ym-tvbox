@@ -29,10 +29,6 @@
       "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/4k.json"
     },
     {
-      "name": "影视·单仓｜讴歌（12 站）",
-      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/ouge.json"
-    },
-    {
       "name": "影视·单仓｜jsm 全家桶（162 站）",
       "url": "https://mnyuer.github.io/tvbox-manager/static/clean/jsm.json"
     },
@@ -309,16 +305,8 @@
       "url": "https://13413.kstore.space/tv/changqing.json"
     },
     {
-      "name": "影视·单仓｜真心（lhw828 收录）",
-      "url": "https://www.252035.xyz/z/FongMi.json"
-    },
-    {
       "name": "影视·单仓｜嗷呜2线（lhw828 收录）",
       "url": "https://9763.kstore.vip/aowu.json"
-    },
-    {
-      "name": "影视·单仓｜PG⚪（lhw828 收录）",
-      "url": "https://www.252035.xyz/p/jsm.json"
     },
     {
       "name": "影视·单仓｜动漫专属（lhw828 收录）",
@@ -467,6 +455,30 @@
     {
       "name": "影视·单仓｜游魂┃少儿频道（25 站，lhw828 对照收录）",
       "url": "https://www.iyouhun.com/tv/sepd"
+    },
+    {
+      "name": "影视·单仓｜潇洒备用镜像（106 站，2027-01-01 深挖收录；已有 jsDelivr 版，此条作镜像备用）",
+      "url": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/api.json"
+    },
+    {
+      "name": "影视·单仓｜Easy（124 站，2027-01-01 深挖收录）",
+      "url": "https://raw.githubusercontent.com/58285474/tvbox/main/output/easy.json"
+    },
+    {
+      "name": "影视·单仓｜小何（72 站，2027-01-01 深挖收录）",
+      "url": "https://raw.githubusercontent.com/58285474/tvbox/main/output/xiaohe.json"
+    },
+    {
+      "name": "影视·单仓｜QIST 自用（158 站，2027-01-01 深挖收录）",
+      "url": "https://raw.githubusercontent.com/58285474/tvbox/main/output/qist.json"
+    },
+    {
+      "name": "影视·单仓｜饭太硬（49 站，2027-01-01 深挖收录）",
+      "url": "https://qist.wyfc.qzz.io/fty.json"
+    },
+    {
+      "name": "影视·单仓｜影视仓单线（37 站，2027-01-01 深挖收录）",
+      "url": "http://xn--5mqx81b535a.com/"
     }
   ]
 }

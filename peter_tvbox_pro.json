@@ -351,6 +351,15 @@
    "filterable": 1
   },
   {
+   "key": "seed_ddzy",
+   "name": "DD\u8d44\u6e90",
+   "type": 1,
+   "api": "https://dd.jzcbed.xyz/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "fm_\u8c46\u74e3\u9884\u544a",
    "name": "\ud83d\udc3c\u2503\u8c46\u74e3\u2503\u9884\u544a",
    "type": 3,
@@ -3597,23 +3606,6 @@
    "changeable": 0,
    "ext": {
     "json": "https://nos.netease.com/ysf/6496356286589c68f52c2f99c0c674c7.txt"
-   },
-   "jar": "https://xiuxiu-pro-new.meitudata.com/posters/b22af1a404e07b798fa41060dc1733e3.jpg;md5;aae4896ab748aeb227ecee8d63a92701"
-  },
-  {
-   "key": "fty_\u5c11\u513f\u6559\u80b2",
-   "name": "\ud83d\udcda\u5c11\u513f\u2503\u6559\u80b2",
-   "type": 3,
-   "api": "csp_BiliGuard",
-   "style": {
-    "type": "rect",
-    "ratio": 1.597
-   },
-   "searchable": 0,
-   "quickSearch": 0,
-   "changeable": 0,
-   "ext": {
-    "json": "https://nos.netease.com/ysf/89370c8ddf36b5e1beb4d71adb921bda.txt"
    },
    "jar": "https://xiuxiu-pro-new.meitudata.com/posters/b22af1a404e07b798fa41060dc1733e3.jpg;md5;aae4896ab748aeb227ecee8d63a92701"
   },

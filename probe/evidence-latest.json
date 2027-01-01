@@ -8,24 +8,28 @@
  },
  "per_source": {
   "fm": 39,
-  "fty": 43,
+  "fty": 42,
   "k4": 1,
   "my": 98,
   "org": 0,
-  "seed": 30,
+  "seed": 31,
   "wex": 88
  },
  "cms_probe": {
-  "probed": 34,
+  "probed": 35,
   "verdicts": {
-   "alive": 26,
+   "alive": 27,
    "uncertain": 5,
    "dead": 3
   }
  },
  "in_out": {
-  "in": [],
-  "out": []
+  "in": [
+   "DD资源"
+  ],
+  "out": [
+   "📚少儿┃教育"
+  ]
  },
  "quality_claims_renamed": [
   {
@@ -387,8 +391,8 @@
  ],
  "categories_probe": {
   "probed": 118,
-  "alive": 115,
-  "uncertain": 3,
+  "alive": 116,
+  "uncertain": 2,
   "dead_confirmed": 0,
   "removed": []
  },

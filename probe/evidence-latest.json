@@ -387,8 +387,8 @@
  ],
  "categories_probe": {
   "probed": 121,
-  "alive": 116,
-  "uncertain": 5,
+  "alive": 119,
+  "uncertain": 2,
   "dead_confirmed": 0,
   "removed": []
  },

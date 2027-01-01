@@ -50,8 +50,49 @@ def _reset_jar_pins():
 
 class TestSourceTable:
     def test_six_sources_in_priority_order(self):
+        # 2027-01-01：og（欧歌，12 站全公告/配置/推送、影视 0）
+        # 删除；fty（饭太硬 49 站，总和版真空白）加入，排 k4/org 前
         assert [tag for tag, _ in merge.SOURCES] == [
-            "fm", "my", "wex", "k4", "og", "org"]
+            "fm", "my", "wex", "fty", "k4", "org"]
+
+    def test_cap_is_300(self):
+        assert merge.CAP == 300
+
+    def test_fty_mirror_first_original_fallback(self):
+        fty_urls = dict(merge.SOURCES)["fty"]
+        assert fty_urls[0].startswith(
+            "https://raw.githubusercontent.com/58285474/")
+        assert fty_urls[1] == "https://qist.wyfc.qzz.io/fty.json"
+
+
+class TestQualityTrim:
+    def _site(self, name, type_=3, api="csp_X", searchable=1):
+        return {"name": name, "type": type_, "api": api,
+                "searchable": searchable}
+
+    def test_non_film_dropped_before_film(self):
+        sites = [("org", self._site("听书专区")),
+                 ("org", self._site("影视站A")),
+                 ("k4", self._site("公告中心"))]
+        report = {"org": 2, "k4": 1}
+        kept, dropped = merge.trim_to_cap(sites, report, cap=1)
+        assert [s["name"] for _, s in kept] == ["影视站A"]
+        assert report == {"org": 1, "k4": 0}
+        assert len(dropped) == 2
+
+    def test_cms_and_seed_kept_last(self):
+        sites = [("org", self._site("jar站")),
+                 ("seed", self._site("采集站", type_=1,
+                                      api="https://a.com/vod/"))]
+        report = {"org": 1, "seed": 1}
+        kept, dropped = merge.trim_to_cap(sites, report, cap=1)
+        assert [t for t, _ in kept] == ["seed"]
+
+    def test_under_cap_untouched(self):
+        sites = [("fm", self._site("A"))]
+        report = {"fm": 1}
+        kept, dropped = merge.trim_to_cap(sites, report, cap=300)
+        assert kept == sites and dropped == [] and report == {"fm": 1}
 
     def test_moyu_uses_https(self):
         my_urls = dict(merge.SOURCES)["my"]

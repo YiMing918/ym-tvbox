@@ -1344,6 +1344,21 @@ class TestAdultGuard:
         for _k, n, a in merge.SEED_SITES:
             assert merge.adult_drop_reason({"name": n, "key": _k, "api": a}) is None
 
+    def test_shipped_categories_pass_adult_guard(self):
+        # 2027-01-01 晚事故：新收 3 条分类版条目名带「成人站 0」，
+        # 成人守卫把它们整条删掉并改写分类文件，又因 changed
+        # 没算 adult_entries 留下未暂存改动，Commit 步 pull
+        # --rebase 连败 3 次。现行分类版每条都必须过守卫，
+        # 条目名里不许出现成人词（哪怕是「成人站 0」这种声明）。
+        cats = json.loads(
+            (REPO_ROOT / "tvbox-categories.json").read_text(
+                encoding="utf-8"))["urls"]
+        assert cats
+        for e in cats:
+            assert merge.adult_drop_reason(
+                {"name": e.get("name"), "key": "",
+                 "api": e.get("url")}) is None, e.get("name")
+
     def test_clean_sites_drops_adult_and_records(self):
         merge.ADULT_DROPPED.clear()
         out = merge.clean_sites({"sites": [

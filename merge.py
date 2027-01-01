@@ -445,6 +445,11 @@ SEED_SITES = [
     ("jyzy", "金鹰资源", "https://jyzyapi.com/provide/vod/"),
     ("subo", "速播资源", "https://subocj.com/api.php/provide/vod/"),
     ("wjzy", "无尽资源", "https://api.wujinapi.net/api.php/provide/vod/"),
+    # 2027-01-01 入池核查新增正规品牌：DD资源 175,869 条/6 大类
+    # （电影/剧集/动漫/短剧/综艺/文章），当日更新、搜索通、分类
+    # 浏览逐类有数据，遮天196集/狂飙39集/藏海传40集精确条目齐；
+    # 聚合多播放源（含直链 m3u8），公开版作 CMS 种子每日探活。
+    ("ddzy", "DD资源", "https://dd.jzcbed.xyz/api.php/provide/vod/"),
 ]
 
 # 禁搜站（2026-12-30 实测：闪电/天涯明确回「暂不支持搜索」，无尽

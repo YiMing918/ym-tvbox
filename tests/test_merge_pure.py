@@ -1141,6 +1141,15 @@ class TestHonestNameAndEvidence:
             "alive": 1, "dead": 1, "uncertain": 1}
         assert "玩偶4K" in md and ev["counts"]["sites"] == 2
 
+    def test_build_evidence_categories_uncertain_names(self):
+        cats = {"probed": 3, "alive": 1, "uncertain": 1,
+                "dead_confirmed": 1, "removed": [],
+                "uncertain_names": ["不确定甲"], "dead_names": ["死乙"]}
+        md, ev = merge.build_evidence(
+            "2027-01-02", [], [], {}, {}, 0, 0, [], categories=cats)
+        assert ev["categories_probe"]["uncertain_names"] == ["不确定甲"]
+        assert "不确定甲" in md and "死乙" in md
+
 
 # ---------------------------------------------------------------------------
 # SSRF address guard (2026-12-17 audit): type 0/1 CMS apis skipped

@@ -2183,6 +2183,20 @@ def sync_readme_lists(text, sites, parses, lives):
     liv = [str(l.get("name", "")) for l in lives
            if isinstance(l, dict)]
     out = text
+    # Summary line near the top (2027-01-02 audit: it said 采集 31 +
+    # 爬虫 268 while the shipped product held 32 + 267; only the
+    # 收录内容 headings below were being synced).
+    out = re.sub(r"(\*\*sites（站点）\*\*：)\d+( 条)",
+                 lambda m: m.group(1) + str(len(sites)) + m.group(2),
+                 out, count=1)
+    out = re.sub(r"(采集站（走资源站接口的）)\d+"
+                 r"( 个 \+ 爬虫站（走解析规则抓取的）)\d+( 个)",
+                 lambda m: (m.group(1) + str(len(cms)) + m.group(2)
+                            + str(len(spi)) + m.group(3)),
+                 out, count=1)
+    out = re.sub(r"(\*\*parses（解析线路）\*\*：)\d+( 条)",
+                 lambda m: m.group(1) + str(len(par)) + m.group(2),
+                 out, count=1)
     out = re.sub(r"共 \*\*\d+ 个站点\*\*、\*\*\d+ 条解析线路\*\*、"
                  r"\*\*\d+ 个直播源\*\*",
                  f"共 **{len(sites)} 个站点**、**{len(par)} 条解析线路**、"

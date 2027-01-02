@@ -1340,12 +1340,33 @@ def build_evidence(run_date, sites, prev_sites, report, verdicts,
     dist = {}
     for v in verdicts.values():
         dist[v] = dist.get(v, 0) + 1
+    # CMS 探活名单（2027-01-02 补，与分类版 uncertain/dead 名单同口径）：
+    # 只报计数查不出是哪几家不确定/判死。verdicts 键是 probe_key(api)；
+    # 在成品里的端点映射回站名，已判死不在成品的只露 host+path（不带 query）。
+    _cms_name = {}
+    for _s in sites:
+        if _s.get("type") in (0, 1) and isinstance(_s.get("api"), str):
+            _cms_name.setdefault(probe_key(_s["api"]), _s.get("name"))
+    def _cms_label(k):
+        if k in _cms_name:
+            return _cms_name[k]
+        try:
+            _p = urlsplit(k)
+            return (_p.hostname or "") + (_p.path or "")
+        except Exception:
+            return str(k)
+    cms_uncertain = sorted(_cms_label(k) for k, v in verdicts.items()
+                           if v == "uncertain")
+    cms_dead = sorted(_cms_label(k) for k, v in verdicts.items()
+                      if v == "dead")
     ev = {
         "run_date": run_date,
         "counts": {"sites": len(sites), "parses": parses_n,
                    "lives": lives_n, "prev_sites": len(prev)},
         "per_source": dict(sorted(report.items())),
-        "cms_probe": {"probed": len(verdicts), "verdicts": dist},
+        "cms_probe": {"probed": len(verdicts), "verdicts": dist,
+                      "uncertain_names": cms_uncertain,
+                      "dead_names": cms_dead},
         "in_out": {"in": in_names, "out": out_names},
         "quality_claims_renamed": [
             {"from": a, "to": b} for a, b in renamed],
@@ -1360,6 +1381,9 @@ def build_evidence(run_date, sites, prev_sites, report, verdicts,
           "站 %d（上轮 %d）/ 解析 %d / 直播 %d。CMS 探活 %d 个端点：%s。" % (
               len(sites), len(prev), parses_n, lives_n, len(verdicts),
               "，".join("%s %d" % kv for kv in sorted(dist.items()))),
+          "CMS 不确定 %d（%s），判死 %d（%s）。" % (
+              len(cms_uncertain), cms_uncertain or "无",
+              len(cms_dead), cms_dead or "无"),
           "", "每来源计数：%s" % ev["per_source"], "",
           "新进 %d：%s" % (len(in_names), in_names or "无"), "",
           "出局 %d：%s" % (len(out_names), out_names or "无"), "",

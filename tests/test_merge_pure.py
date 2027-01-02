@@ -1141,6 +1141,21 @@ class TestHonestNameAndEvidence:
             "alive": 1, "dead": 1, "uncertain": 1}
         assert "玩偶4K" in md and ev["counts"]["sites"] == 2
 
+    def test_build_evidence_cms_uncertain_dead_names(self):
+        # CMS 探活只报计数查不出是哪几家：不确定映射回站名，
+        # 判死不在成品的只露 host+path（不带 query）。
+        sites = [{"key": "a", "name": "甲站", "type": 1,
+                  "api": "https://a.example/api.php/provide/vod/"}]
+        verdicts = {merge.probe_key(sites[0]["api"]): "uncertain",
+                    "https://dead.example/api.php/provide/vod/?k=secret":
+                        "dead"}
+        md, ev = merge.build_evidence(
+            "2027-01-02", sites, [], {}, verdicts, 0, 0, [])
+        assert ev["cms_probe"]["uncertain_names"] == ["甲站"]
+        assert ev["cms_probe"]["dead_names"] == [
+            "dead.example/api.php/provide/vod/"]
+        assert "甲站" in md and "secret" not in md
+
     def test_build_evidence_categories_uncertain_names(self):
         cats = {"probed": 3, "alive": 1, "uncertain": 1,
                 "dead_confirmed": 1, "removed": [],

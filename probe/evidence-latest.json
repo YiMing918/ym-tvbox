@@ -1,5 +1,5 @@
 {
- "run_date": "2027-01-01",
+ "run_date": "2027-01-02",
  "counts": {
   "sites": 299,
   "parses": 22,
@@ -387,14 +387,12 @@
  ],
  "categories_probe": {
   "probed": 121,
-  "alive": 117,
-  "uncertain": 4,
+  "alive": 119,
+  "uncertain": 2,
   "dead_confirmed": 0,
   "uncertain_names": [
    "影视·单仓｜南风 XC（加密壳）",
-   "影视·单仓｜裤佬线路（加密壳，App 内贴地址用，还在更新）",
-   "影视·单仓｜老张线路（lhw828 收录）",
-   "影视·单仓｜白茶杯狐（106 站，御TV 对照收录）"
+   "影视·单仓｜裤佬线路（加密壳，App 内贴地址用，还在更新）"
   ],
   "dead_names": [],
   "removed": []

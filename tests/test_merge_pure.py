@@ -1390,6 +1390,9 @@ class TestSyncReadmeLists:
     展开名单只剩 196 个旧名）。"""
 
     SAMPLE = (
+        "- **sites（站点）**：9 条（上限 300）——采集站（走资源站接口的）"
+        "9 个 + 爬虫站（走解析规则抓取的）9 个\n"
+        "- **parses（解析线路）**：9 条解析\n"
         "共 **1 个站点**、**1 条解析线路**、**1 个直播源**\n\n"
         "### 采集站（1 个，完整名单随管线每日同步）\n\n旧采集\n\n"
         "### 爬虫站点（1 个）\n\n<details>\n"
@@ -1405,6 +1408,9 @@ class TestSyncReadmeLists:
              {"name": "爬虫丙", "type": 3}],
             [{"name": "解析甲"}, {"name": "解析乙"}],
             [{"name": "直播甲"}])
+        assert "**sites（站点）**：3 条" in out
+        assert "采集站（走资源站接口的）1 个 + 爬虫站（走解析规则抓取的）2 个" in out
+        assert "**parses（解析线路）**：2 条" in out
         assert "共 **3 个站点**、**2 条解析线路**、**1 个直播源**" in out
         assert "### 采集站（1 个" in out and "采集甲" in out
         assert "### 爬虫站点（2 个）" in out
